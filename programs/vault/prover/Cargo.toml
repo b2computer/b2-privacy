@@ -56,11 +56,11 @@ borsh = { workspace = true, features = ["std"] }
 bs58 = "0.5"
 rayon = "1"
 solana-pubkey = { workspace = true }
-num-bigint = "0.4"
-rand = "0.8"
-rand_chacha = "0.3"
+num-bigint = "0.5"
+rand = "0.10"
+rand_chacha = "0.9"
 # The prover's own pieces, for proving from in-memory artifacts (`prove_circuit`).
-xark-ir = "=0.3.1"
+xark-ir = "=0.4.0"
 xark-groth16 = { workspace = true }
 ark-ff = { version = "0.6", default-features = false }
 ark-serialize = { version = "0.6", default-features = false }
