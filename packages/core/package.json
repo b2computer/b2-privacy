@@ -14,9 +14,9 @@
     "@heliuslabs/spr": "0.9.0-alpha",
     "@noble/hashes": "^2.2.0",
     "@scure/bip39": "^2.0.1",
-    "@solana/kit": "8.3.0",
+    "@solana/kit": "8.6.0",
     "b2-settlement-crypto": "workspace:*",
-    "cborg": "^6.2.1"
+    "cborg": "^7.0.0"
   },
   "engines": {
     "node": ">=24"
