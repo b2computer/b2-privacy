@@ -1,0 +1,32 @@
+# B2 fee relay. Secrets (set with `wrangler secret put`, never in this file):
+# RELAY_KEYPAIR, the fee payer's 64-byte secret key, RPC_URL, and
+# RELAY_IP_SALT, the per-deploy salt client addresses are hashed with.
+name = "b2-relay"
+main = "src/index.ts"
+compatibility_date = "2026-11-20"
+workers_dev = true
+preview_urls = false
+send_metrics = false
+upload_source_maps = false
+logpush = false
+
+[observability]
+enabled = false
+
+[vars]
+# Empty: every submit is refused with NOT_ALLOWED. Set with `pnpm relay:set-program <programId>`.
+VAULT_PROGRAM_ID = "E8bEh76PeW959PQTa27YkzZhhkPcgBJwegY6QW43zmz6"
+MAX_COST_LAMPORTS = "10000000"
+# Stopgap limits: refuse below a 0.01 SOL fee-payer balance or past 0.05 SOL
+# of fees in 24 hours (503), and past 20 submissions per client address per hour (429).
+RELAY_MIN_BALANCE_LAMPORTS = "10000000"
+RELAY_DAILY_CAP_LAMPORTS = "50000000"
+RELAY_IP_LIMIT_PER_HOUR = "20"
+
+[[durable_objects.bindings]]
+name = "LEDGER"
+class_name = "Ledger"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Ledger"]

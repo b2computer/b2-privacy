@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "B2: Split-Key Atomic Settlement (SKAS) and Private Vault Protocol on Solana"
+message: "If you reference this protocol, specification, or implementation, please cite it using the metadata below."
+type: software
+authors:
+  - name: "B2 contributors"
+license: Apache-2.0
+keywords:
+  - solana
+  - zero-knowledge
+  - groth16
+  - atomic-swap
+  - dleq
+  - privacy
+abstract: >-
+  B2 is a Solana privacy protocol built over Solana Privacy Rings (SPR) that
+  combines a universal Groth16 vault circuit with SKAS (split-key atomic
+  settlement) using split-key Ed25519 addresses, BabyJubjub forced reveals,
+  and cross-group discrete-logarithm equality proofs.

@@ -1,0 +1,66 @@
+[package]
+name = "vault-prover"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "Native stand-in for the vault program's wasm client: builds program transactions and proves them locally."
+
+[lib]
+name = "vault_prover"
+path = "src/lib.rs"
+
+[[bin]]
+name = "vault-prover"
+path = "src/main.rs"
+
+# The same helper plus test-only operations that skip its own checks
+# (src/raw.rs). Built only with `--features test-raw`; normal and release
+# builds of `vault-prover` never include them.
+[[bin]]
+name = "vault-prover-raw"
+path = "src/main.rs"
+required-features = ["test-raw"]
+
+[features]
+# The program build the helper proves for: the localnet one by default, or the
+# capped mainnet beta's (`--no-default-features --features mainnet-beta`).
+default = ["test-keys"]
+test-keys = ["vault-program/test-keys"]
+mainnet-beta = ["vault-program/mainnet-beta"]
+# The mainnet program after the S5c upgrade (`--no-default-features --features mainnet`).
+mainnet = ["vault-program/mainnet"]
+test-raw = ["vault-program/test-raw", "test-keys"]
+
+[dependencies]
+anyhow = { workspace = true }
+ciborium = "0.2"
+serde = { workspace = true }
+serde_bytes = "0.11"
+serde_json = { workspace = true }
+solana-address = { workspace = true }
+spr-hasher = { workspace = true }
+spr-interface = { workspace = true }
+spr-keypair = { workspace = true, features = ["serde"] }
+spr-program = { workspace = true, features = ["client", "serde", "verifier"] }
+spr-transaction = { workspace = true, features = ["serde"] }
+vault-program = { path = "../program", features = ["circuits"] }
+xark = { workspace = true }
+# The tree mirror: the pool's own tree account layout, event parser and
+# reference trees, at the pinned version.
+spr-tree = { version = "=0.10.0", default-features = false }
+spr-event = { version = "=0.10.0" }
+spr-event-parser = { version = "=0.10.0" }
+spr-merkle-tree = { version = "=0.10.0" }
+borsh = { workspace = true, features = ["std"] }
+bs58 = "0.5"
+rayon = "1"
+solana-pubkey = { workspace = true }
+num-bigint = "0.4"
+rand = "0.8"
+rand_chacha = "0.3"
+# The prover's own pieces, for proving from in-memory artifacts (`prove_circuit`).
+xark-ir = "=0.3.1"
+xark-groth16 = { workspace = true }
+ark-ff = { version = "0.6", default-features = false }
+ark-serialize = { version = "0.6", default-features = false }

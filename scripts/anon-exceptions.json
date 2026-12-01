@@ -1,0 +1,120 @@
+{
+  "osPaths": [
+    {
+      "pattern": "^/usr/bin/env$",
+      "reason": "the standard interpreter lookup in a script's first line"
+    },
+    {
+      "pattern": "^/dev(/[A-Za-z0-9._-]*)*$",
+      "reason": "device files of the operating system (/dev/*)"
+    },
+    {
+      "pattern": "^/usr/lib(/[A-Za-z0-9._@+-]*)*$",
+      "reason": "the operating system's library directory (/usr/lib)"
+    },
+    {
+      "pattern": "^/System(/[A-Za-z0-9._@+-]*)*$",
+      "reason": "the operating system's own files on macOS (/System)"
+    }
+  ],
+  "emails": [
+    {
+      "pattern": "^dev@b2\\.invalid$",
+      "reason": "this repository's own git identity; the .invalid domain cannot exist"
+    },
+    {
+      "pattern": "^[A-Za-z0-9._%+-]*noreply@[A-Za-z0-9.-]+$",
+      "reason": "no-reply addresses of services, which reach no one"
+    }
+  ],
+  "emailExemptFiles": [
+    {
+      "file": "B2.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Electron Framework",
+      "sha256": "3f8ebbdf398f4cacb74f99bec2ef3dff2e7fc15a0d16a11eead614c1d48ee1f6",
+      "matches": 17,
+      "reason": "Electron 45.5.0 runtime (electron pinned in pnpm-lock.yaml), byte-identical to the electron package's framework; the addresses are root certificate authorities' and bundled libraries' contacts"
+    }
+  ],
+  "dataFiles": [
+    {
+      "pattern": "^B2\\.app/Contents/Resources/zk/[a-z0-9]+/(circuit\\.xbc|pk\\.bin|vk\\.bin)$",
+      "reason": "vault circuit and its keys: field elements, whose random bytes form short email-like strings"
+    },
+    {
+      "pattern": "^B2\\.app/Contents/Resources/proving-keys/transfer_confidential_[0-9]_[0-9]\\.key$",
+      "reason": "the pool's proving keys: field elements, whose random bytes form short email-like strings"
+    }
+  ],
+  "userRootPathFiles": [
+    {
+      "file": "B2.app/Contents/Resources/bin/pool-prover",
+      "sha256": "278804c0238391116ddfd121c05594810d0857e41ffd551cf2c01350f86c640b",
+      "matches": 4,
+      "reason": "the zolana pool prover cli-v0.10.0, byte-identical to the release binary scripts/localnet.sh pins; its Go build carries its builder's module-cache path (upstream artifact, open gate)"
+    },
+    {
+      "file": "B2.app/Contents/Resources/app.asar/dist/main/hasher_wasm_simd_bg.wasm",
+      "sha256": "e4fd61543f3d35a5f913d65bbb181fafee833415b8c0cfa8c4390314ee8df431",
+      "matches": 12,
+      "reason": "@lightprotocol/hasher.rs 0.2.1 (pnpm-lock.yaml), byte-identical to the package's file; its Rust build carries its builder's registry path (upstream artifact, open gate)"
+    },
+    {
+      "file": "B2.app/Contents/Resources/app.asar/dist/main/light_wasm_hasher_bg.wasm",
+      "sha256": "f845fad50c34b4630e72521712335c309f760c10bdf91db49016ee310b25d5f0",
+      "matches": 12,
+      "reason": "@lightprotocol/hasher.rs 0.2.1 (pnpm-lock.yaml), byte-identical to the package's file; its Rust build carries its builder's registry path (upstream artifact, open gate)"
+    }
+  ],
+  "publicRuleExemptFiles": [
+    {
+      "pattern": "^pnpm-lock\\.yaml$",
+      "reason": "the pnpm lockfile: registry URLs and integrity hashes"
+    },
+    {
+      "pattern": "(^|/)Cargo\\.lock$",
+      "reason": "Cargo lockfiles: registry sources and checksums"
+    },
+    {
+      "pattern": "^scripts/anon-rules\\.ts$",
+      "reason": "the rules' own lists of public hosts, providers and Solana values"
+    }
+  ],
+  "generatedSolanaFiles": [
+    {
+      "file": "apps/desktop/tests/amounts.test.ts",
+      "sha256": "5fa2d0879c98ea4c9e03e4d2aa51e811476f058527adaf61228d716f96d35445",
+      "matches": 1,
+      "reason": "a mint address generated for the test"
+    },
+    {
+      "file": "apps/desktop/tests/restyle.test.ts",
+      "sha256": "dd4ad33df07e42322949cec1ebd2dc80e94b94550924d07fab8e3576c4bfbe2c",
+      "matches": 1,
+      "reason": "a mint address generated for the test"
+    },
+    {
+      "file": "packages/settlement-crypto/tests/vectors.json",
+      "sha256": "200f53542a42dead4d3b46869bf38ffe7b5f5f47c7472f10c5fe8095fa4e8beb",
+      "matches": 1,
+      "reason": "generated test vectors of the settlement cryptography"
+    },
+    {
+      "file": "tests/mainnet/fixtures/mainnet-beta-legs.json",
+      "sha256": "5ac18a0f832ceba1fc75742c18b410ad8ad8d14c9a4da265f23ebe861fc59e0b",
+      "matches": 7,
+      "reason": "mainnet-shaped fixture: every account other than the program, tree and well-known ones is a random key, every signature random"
+    },
+    {
+      "file": "tests/mainnet/fixtures/mainnet-tree0-prefix.json",
+      "sha256": "d6fc6a5e6fda611871ddb155246680259b669edc3af26e7821bdc1ca7cfcd10c",
+      "matches": 154,
+      "reason": "mainnet-shaped fixture: every account other than the program, tree and well-known ones is a random key, every signature random"
+    },
+    {
+      "file": "tests/mainnet/history.test.ts",
+      "sha256": "08e0b714300ceca88670790a2de994de55def1f2bd0046aad983170e29717a0b",
+      "matches": 5,
+      "reason": "the random keys and signatures of tests/mainnet/fixtures/mainnet-beta-legs.json"
+    }
+  ]
+}

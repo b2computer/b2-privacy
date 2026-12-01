@@ -1,0 +1,25 @@
+# B2 delta feed producer. Secret (set with `wrangler secret put`, never in this
+# file): FEED_RPC_URL, the RPC it reads.
+name = "b2-feed"
+main = "src/index.ts"
+compatibility_date = "2026-11-20"
+workers_dev = false
+preview_urls = false
+send_metrics = false
+upload_source_maps = false
+logpush = false
+
+[observability]
+enabled = false
+
+[triggers]
+crons = ["*/10 * * * *"]
+
+[[r2_buckets]]
+binding = "FEED"
+bucket_name = "b2-feed"
+
+[vars]
+FEED_TREE = "777pvSGe5LaBd9nCczvE2FXEauiwtfGJ5XRpjKyniGor"
+# Each transaction is one subrequest; 40 stays within any plan's limit and outpaces the pool's ~1,550 a day.
+FEED_MAX_TX_PER_RUN = "40"

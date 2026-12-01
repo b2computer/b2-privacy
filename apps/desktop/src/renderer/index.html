@@ -1,0 +1,1022 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>B2</title>
+    <link rel="stylesheet" href="./fonts/fonts.css" vite-ignore />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./renderer.ts"></script>
+  </head>
+  <body>
+    <svg class="sprite" aria-hidden="true">
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" /></symbol>
+      <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" /><line x1="1" y1="1" x2="23" y2="23" /></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M3 12h18M15 6l6 6-6 6" /></symbol>
+      <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" /></symbol>
+      <symbol id="i-arrow-down-left" viewBox="0 0 24 24"><path d="M17 7L7 17M15 17H7V9" /></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z" /></symbol>
+      <symbol id="i-exit" viewBox="0 0 24 24"><path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3M15 8l4 4-4 4M19 12H9" /></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V6a2 2 0 0 1 2-2h8" /></symbol>
+      <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" /><path d="M10 2v4M14 2v4M10 18v4M14 18v4M2 10h4M2 14h4M18 10h4M18 14h4" /></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" /></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66" /><path d="M20 4v4h-4" /></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></symbol>
+      <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2" /><path d="M3 10h18M16 15h2" /></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 11v6M12 7.5v.5" /></symbol>
+      <symbol id="logo" viewBox="0 0 372 372"><path fill="#EB4B27" d="M68 68h68A68 68 0 1 0 68 136ZM304 68v68A68 68 0 1 0 236 68ZM68 304v-68A68 68 0 1 0 136 304ZM304 304h-68A68 68 0 1 0 304 236Z" /></symbol>
+    </svg>
+
+    <header data-testid="nav" class="header" hidden>
+      <div class="frame header-frame">
+        <div class="brand"><svg class="logo" role="img" aria-label="B2 Privacy"><use href="#logo" /></svg></div>
+        <nav class="links">
+          <button class="link" data-testid="nav-home">Home</button>
+          <button class="link" data-testid="nav-send">Send</button>
+          <button class="link" data-testid="nav-receive">Receive</button>
+          <button class="link" data-testid="nav-shield">Make private</button>
+          <button class="link" data-testid="nav-unshield">Withdraw</button>
+          <button class="link" data-testid="nav-activity">Activity</button>
+          <button class="link" data-testid="nav-how">How it works</button>
+        </nav>
+        <div class="header-end">
+          <button class="btn secondary icon-btn header-refresh" data-testid="home-sync" aria-label="Refresh"><svg class="i"><use href="#i-refresh" /></svg><span class="sr-only" data-label>Refresh</span></button>
+          <span class="sync"><span class="dot"></span><span data-testid="sync-status"></span></span>
+          <button class="link quiet" data-testid="nav-settings">Settings</button>
+          <button class="btn secondary header-lock" data-testid="header-lock"><svg class="i"><use href="#i-lock" /></svg><span>Lock</span></button>
+        </div>
+      </div>
+    </header>
+
+    <div class="notices" data-notices aria-live="polite"></div>
+
+    <main class="content frame">
+      <p data-testid="rpc-status" class="note banner" hidden></p>
+      <p data-testid="prover-status" class="note banner" hidden></p>
+      <div class="note banner sync-failed" data-testid="sync-failed" data-sync-failed hidden>
+        <p data-sync-failed-text></p>
+        <button class="btn secondary compact" data-testid="sync-retry">Try again</button>
+        <button class="btn secondary compact" data-testid="sync-replay" hidden>Sync from the chain instead</button>
+      </div>
+      <div class="error-home" data-error-home>
+        <p data-testid="error" class="note error" role="alert" hidden></p>
+        <p class="note" data-testid="move-busy" hidden>B2 is busy right now. Your transfer is safe and continues automatically.</p>
+      </div>
+      <p data-testid="operation-status" class="sr-only" aria-live="polite" hidden></p>
+
+      <section data-testid="screen-send-privately" class="screen solo sp" hidden>
+        <div class="sp-top-links">
+          <button type="button" class="connect-link" data-testid="sp-how-it-works">How it works</button>
+        </div>
+        <div class="solo-head sp-head">
+          <svg class="logo solo-logo"><use href="#logo" /></svg>
+          <h1 class="solo-title">Send privately</h1>
+          <p class="muted" data-sp-subtitle></p>
+        </div>
+        <div class="card form sp-card" data-sp-card>
+          <div class="sp-field">
+            <label class="field-label" for="move-amount">You send</label>
+            <div class="sp-input" data-sp-input="amount">
+              <input class="field amount" id="move-amount" data-testid="move-amount" inputmode="decimal" autocomplete="off" placeholder="0.00" aria-describedby="move-amount-message" />
+              <span class="sp-suffix" aria-hidden="true">SOL</span>
+            </div>
+            <p class="sp-message" id="move-amount-message" data-testid="move-amount-message" aria-live="polite"></p>
+          </div>
+          <div class="sp-field">
+            <label class="field-label" for="move-to">Receiving wallet</label>
+            <div class="sp-input" data-sp-input="to">
+              <input class="field mono" id="move-to" data-testid="move-to" autocomplete="off" spellcheck="false" placeholder="Solana address or B2 address" aria-describedby="move-to-message" />
+              <button type="button" class="sp-paste" data-testid="move-paste">Paste</button>
+            </div>
+            <p class="sp-message" id="move-to-message" data-testid="move-to-message" aria-live="polite">Solana address or B2 address</p>
+          </div>
+          <div class="sp-field">
+            <span class="field-label" id="move-level-label">Privacy</span>
+            <div class="sp-b2-note" data-testid="move-b2-note" hidden>
+              <p class="muted">Strongest privacy: the recipient's address never appears on-chain.</p>
+              <p class="muted" data-testid="move-b2-public-note">The payment from your wallet into B2 is public: others can see that you used B2 and how much you paid. They cannot see who received it.</p>
+            </div>
+            <div class="sp-levels" role="radiogroup" aria-labelledby="move-level-label" data-testid="move-levels"></div>
+          </div>
+          <div class="sp-quote" data-testid="move-quote" data-state="hidden" aria-live="polite">
+            <div class="sp-quote-shimmer" aria-hidden="true"><span></span><span></span></div>
+            <div class="sp-quote-body">
+              <p class="sp-quote-label muted">Receiver gets</p>
+              <p class="sp-quote-amount"><span data-testid="move-quote-receiver"></span> <span class="sp-quote-unit">SOL</span></p>
+              <p class="sp-quote-line muted"><span data-testid="move-quote-detail"></span></p>
+            </div>
+          </div>
+          <button class="btn sp-submit" data-testid="move-get-deposit" disabled><span class="sp-spinner" aria-hidden="true"></span><span data-sp-label>Get deposit address</span><svg class="i"><use href="#i-arrow-right" /></svg></button>
+        </div>
+        <div class="mm-disclosure muted small" data-testid="sp-mm-disclosure">
+          <p>By design, the entry market maker sees the sender and the exit market maker sees the recipient. Neither needs to see both.</p>
+          <p>Today, in the launch phase, B2 operates both market makers. That means B2 itself could connect the two ends of a transfer. Independent operators will remove this, and until then you are trusting B2 not to.</p>
+        </div>
+        <button class="sp-open-wallet" data-testid="move-open-wallet">Open wallet</button>
+      </section>
+
+      <section data-testid="screen-move-code" class="screen solo" hidden>
+        <div class="solo-head">
+          <h1 class="solo-title">Save your transfer code</h1>
+          <p class="muted">This code is the only way to continue this transfer on another device. Anyone with it can redirect the transfer. Save it now.</p>
+        </div>
+        <div class="card form">
+          <p class="mono move-code-box" data-testid="move-code" tabindex="0" aria-label="Transfer code"></p>
+          <div class="move-code-actions">
+            <button class="btn secondary" data-testid="move-code-copy"><span data-copy-label>Copy</span><svg class="i"><use href="#i-copy" /></svg></button>
+            <button class="btn secondary" data-testid="move-code-download"><span>Download as file</span></button>
+          </div>
+          <p class="muted" data-testid="move-exchange-warning">Send from your own wallet, not from an exchange. If the transfer cannot complete, your SOL is returned to the address it came from.</p>
+          <label class="check-label"><span><input type="checkbox" data-testid="move-code-saved" /> I saved my transfer code</span></label>
+          <button class="btn sp-submit" data-testid="move-code-continue" disabled><span>Continue</span><svg class="i"><use href="#i-arrow-right" /></svg></button>
+          <div class="error-slot"></div>
+        </div>
+      </section>
+
+      <section data-testid="screen-move-deposit" class="screen solo" hidden>
+        <div class="solo-head">
+          <h1 class="solo-title">Send exactly <span data-testid="move-deposit-amount"></span> SOL to</h1>
+        </div>
+        <div class="card form">
+          <p class="mono address-full address-box" data-testid="move-deposit-address"></p>
+          <button class="btn primary submit" data-testid="move-deposit-copy"><span data-copy-label>Copy</span><svg class="i"><use href="#i-copy" /></svg></button>
+          <div class="qr" data-testid="move-deposit-qr"></div>
+          <p class="muted" data-testid="move-deposit-countdown"></p>
+          <p class="muted">Send from your own wallet. Send SOL only, in one payment of the exact amount. A different amount is returned to the address it came from.</p>
+          <button class="btn secondary" data-testid="move-pay" hidden>Localnet: pay deposit</button>
+          <div class="error-slot"></div>
+        </div>
+        <div class="mp-track-slot" data-mp-slot="deposit"></div>
+      </section>
+
+      <section data-testid="screen-move-progress" class="screen solo mp" hidden>
+        <div class="solo-head mp-head">
+          <h1 class="solo-title">Your transfer</h1>
+          <p class="muted mono mp-summary" data-testid="move-summary"></p>
+          <p class="mp-status" data-testid="move-step" role="status" aria-live="polite"></p>
+          <p class="muted small" data-testid="move-code-ttl">Your transfer code works for 7 days.</p>
+        </div>
+        <p class="mp-notice muted" data-testid="move-notice">Keep this tab open. If you close it, delivery pauses and continues when you come back.</p>
+        <div class="mp-track-slot" data-mp-slot="progress"></div>
+        <div class="mp-parts" data-testid="move-parts" hidden></div>
+        <ol class="mp-log" data-testid="move-log"></ol>
+        <div class="card form mp-refund" data-testid="move-refund-prompt" hidden>
+          <p class="muted">The deposit could not complete. Confirm where to return the SOL.</p>
+          <label class="field-label">Refund address <input class="field mono" data-testid="move-refund-address" autocomplete="off" spellcheck="false" /></label>
+          <button class="btn sp-submit" data-testid="move-refund-confirm"><span>Return SOL</span></button>
+        </div>
+        <div class="card form mp-done kv-rows" data-testid="move-done" hidden>
+          <p class="kv-row"><span class="kv-label">Delivered</span><span class="kv-value" data-testid="move-done-amount"></span></p>
+          <p class="kv-row"><span class="kv-label">Parts</span><span class="kv-value" data-testid="move-done-parts"></span></p>
+          <p class="kv-row"><span class="kv-label">Fees</span><span class="kv-value" data-testid="move-done-fees"></span></p>
+          <p class="kv-row" data-testid="move-done-time-row"><span class="kv-label">Time</span><span class="kv-value" data-testid="move-done-time"></span></p>
+          <p class="muted small kv-note" data-testid="move-done-minimum" hidden>Small transfers pay a minimum per part.</p>
+        </div>
+        <div class="mp-returned" data-testid="move-returned" hidden>
+          <p class="muted" data-testid="move-returned-reason"></p>
+        </div>
+        <div class="mp-stuck" data-testid="move-part-refunded" hidden>
+          <p class="muted">Refunded to your B2 balance</p>
+          <button class="btn secondary" data-testid="move-part-retry">Try again</button>
+        </div>
+        <div class="mp-actions">
+          <button class="btn sp-submit" data-testid="move-new" hidden><span>New transfer</span></button>
+          <button class="btn secondary" data-testid="move-how" hidden>How it works</button>
+          <button class="btn secondary" data-testid="move-notify" hidden>Notify me when it's done</button>
+        </div>
+        <div class="error-slot"></div>
+      </section>
+
+      <section data-testid="screen-move-resume" class="screen solo" hidden>
+        <div class="solo-head">
+          <h1 class="solo-title">Resume a transfer</h1>
+          <p class="muted">Paste the transfer code from the device that started it.</p>
+        </div>
+        <div class="card form">
+          <label class="field-label">Transfer code <textarea class="field area mono" data-testid="move-resume-code" rows="3" autocomplete="off" spellcheck="false"></textarea></label>
+          <button class="btn primary submit" data-testid="move-resume-submit"><span>Continue</span><svg class="i"><use href="#i-arrow-right" /></svg></button>
+          <div class="error-slot"></div>
+        </div>
+      </section>
+
+      <section data-testid="screen-how-it-works" class="screen" hidden>
+        <div class="how-page">
+          <div class="how-topbar">
+            <div class="brand"><svg class="logo" role="img" aria-label="B2 Privacy"><use href="#logo" /></svg></div>
+            <button type="button" class="btn primary compact" data-testid="how-top-send"><span>Send privately</span><svg class="i"><use href="#i-arrow-right" /></svg></button>
+          </div>
+
+          <section class="how-section" data-how-section="1">
+            <h1 class="how-hero-title">How B2 works</h1>
+            <p class="how-lead">B2 moves SOL from one wallet to another through separate market makers instead of a direct transfer. Here is what happens, what stays private, and what does not.</p>
+          </section>
+
+          <section class="how-section" data-how-section="2">
+            <h2 class="how-h2">A normal transfer shows everything</h2>
+            <div class="how-diagram" data-testid="how-diagram-a">
+              <svg viewBox="0 0 680 112" role="img" aria-label="Wallet A sends 3 SOL directly to Wallet B, visible to everyone forever">
+                <rect x="16" y="28" width="144" height="56" rx="8" fill="var(--raised)" stroke="var(--line2)" />
+                <text x="88" y="61" text-anchor="middle" fill="var(--fg)" font-size="14" font-weight="500">Wallet A</text>
+                <line x1="168" y1="56" x2="504" y2="56" stroke="var(--fg)" stroke-width="1.5" />
+                <path d="M497 50 L507 56 L497 62" fill="none" stroke="var(--fg)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <text x="338" y="42" text-anchor="middle" fill="var(--accText)" font-family="var(--mono)" font-size="12">3 SOL · visible to everyone, forever</text>
+                <rect x="516" y="28" width="148" height="56" rx="8" fill="var(--raised)" stroke="var(--line2)" />
+                <text x="590" y="61" text-anchor="middle" fill="var(--fg)" font-size="14" font-weight="500">Wallet B</text>
+              </svg>
+            </div>
+            <p class="how-body">Every Solana transfer is public: who paid, who received, how much and when. Anyone can follow your money from wallet to wallet.</p>
+          </section>
+
+          <section class="how-section" data-how-section="3">
+            <h2 class="how-h2">Send privately, in three steps</h2>
+            <div class="how-diagram" data-testid="how-diagram-b">
+              <svg viewBox="0 0 720 156" role="img" aria-label="Your wallet pays a one-time deposit address, swapped into the B2 shielded pool where amounts and owners are hidden, then market maker wallets pay the receiver">
+                <rect x="8" y="44" width="96" height="64" rx="8" fill="var(--raised)" stroke="var(--line2)" />
+                <text x="56" y="80" text-anchor="middle" fill="var(--fg)" font-size="12.5" font-weight="500">Your wallet</text>
+
+                <line x1="108" y1="76" x2="162" y2="76" stroke="var(--fg2)" stroke-width="1.5" />
+                <path d="M156 71 L164 76 L156 81" fill="none" stroke="var(--fg2)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <text x="136" y="34" text-anchor="middle" fill="var(--muted)" font-family="var(--mono)" font-size="10">ordinary transfer</text>
+
+                <rect x="168" y="44" width="118" height="64" rx="8" fill="var(--raised)" stroke="var(--line2)" />
+                <text x="227" y="71" text-anchor="middle" fill="var(--fg)" font-size="11.5" font-weight="500">One-time</text>
+                <text x="227" y="88" text-anchor="middle" fill="var(--fg)" font-size="11.5" font-weight="500">deposit address</text>
+
+                <line x1="286" y1="76" x2="306" y2="76" stroke="var(--acc)" stroke-width="1.5" />
+
+                <rect x="306" y="28" width="156" height="96" rx="10" fill="var(--accSoft)" stroke="var(--acc)" stroke-width="1.5" />
+                <text x="384" y="68" text-anchor="middle" fill="var(--fg)" font-size="13" font-weight="600">B2 shielded pool</text>
+                <text x="384" y="92" text-anchor="middle" fill="var(--accText)" font-family="var(--mono)" font-size="10.5">amounts and owners hidden</text>
+
+                <line x1="462" y1="76" x2="482" y2="76" stroke="var(--acc)" stroke-width="1.5" />
+
+                <rect x="482" y="44" width="108" height="64" rx="8" fill="var(--raised)" stroke="var(--line2)" />
+                <text x="536" y="71" text-anchor="middle" fill="var(--fg)" font-size="11.5" font-weight="500">Market maker</text>
+                <text x="536" y="88" text-anchor="middle" fill="var(--fg)" font-size="11.5" font-weight="500">wallets</text>
+
+                <line x1="594" y1="64" x2="634" y2="64" stroke="var(--fg2)" stroke-width="1.5" />
+                <path d="M628 59 L636 64 L628 69" fill="none" stroke="var(--fg2)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <line x1="594" y1="88" x2="634" y2="88" stroke="var(--fg2)" stroke-width="1.5" />
+                <path d="M628 83 L636 88 L628 93" fill="none" stroke="var(--fg2)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <text x="614" y="34" text-anchor="middle" fill="var(--muted)" font-family="var(--mono)" font-size="10">ordinary transfer</text>
+
+                <rect x="640" y="44" width="72" height="64" rx="8" fill="var(--raised)" stroke="var(--line2)" />
+                <text x="676" y="80" text-anchor="middle" fill="var(--fg)" font-size="12.5" font-weight="500">Receiver</text>
+              </svg>
+            </div>
+            <ol class="how-steps">
+              <li><span class="how-step-num">01</span><span>You pay a one-time address. You get a fresh Solana address and pay it from any wallet or exchange. On chain it is an ordinary transfer.</span></li>
+              <li><span class="how-step-num">02</span><span>Your SOL becomes a private balance. A market maker swaps your payment for a balance inside B2's shielded pool. Inside the pool, amounts and owners are hidden by zero-knowledge proofs.</span></li>
+              <li><span class="how-step-num">03</span><span>The receiver is paid from other wallets. A second market maker pays the receiver from its own ordinary wallets, in one or several parts, with no direct on-chain transfer between your wallet and the receiver's.</span></li>
+            </ol>
+          </section>
+
+          <section class="how-section" data-how-section="4">
+            <h2 class="how-h2">What anyone can see, and what they cannot</h2>
+            <div class="how-columns">
+              <div class="how-col">
+                <div class="how-col-head"><span class="chip chip-visible"><svg class="i"><use href="#i-eye" /></svg>Visible</span></div>
+                <ul class="how-list">
+                  <li>Your wallet paid a fresh address.</li>
+                  <li>The receiver was paid by ordinary wallets.</li>
+                  <li>The amount and time of each of those transfers.</li>
+                  <li>That someone made a B2 transaction, without knowing who.</li>
+                </ul>
+              </div>
+              <div class="how-col">
+                <div class="how-col-head"><span class="chip chip-hidden"><svg class="i"><use href="#i-eye-off" /></svg>Hidden</span></div>
+                <ul class="how-list">
+                  <li>A direct on-chain link between your payment and the receiver's payments.</li>
+                  <li>Your private balance and what you do with it.</li>
+                  <li>Who owns which balance inside the pool.</li>
+                </ul>
+              </div>
+            </div>
+            <p class="how-note">Your wallets never interact with a privacy program. The market makers' wallets can become known over time, which shows that a wallet used B2.</p>
+          </section>
+
+          <section class="how-section" data-how-section="5">
+            <h2 class="how-h2">Time is what buys privacy</h2>
+            <div class="how-diagram" data-testid="how-diagram-c">
+              <svg viewBox="0 0 680 186" role="img" aria-label="Three timelines showing payout markers across minutes for Fast, 20 to 90 minutes for Standard, and 1 to 3 days for Maximum">
+                <text x="14" y="42" fill="var(--fg)" font-size="13" font-weight="500">Fast</text>
+                <line x1="110" y1="38" x2="656" y2="38" stroke="var(--line2)" stroke-width="1" />
+                <circle cx="122" cy="38" r="6" fill="var(--fg)" />
+                <circle cx="164" cy="38" r="5.5" fill="var(--acc)" />
+                <circle cx="192" cy="38" r="4" fill="var(--acc)" />
+                <text x="214" y="42" fill="var(--muted)" font-family="var(--mono)" font-size="11">minutes</text>
+
+                <text x="14" y="92" fill="var(--fg)" font-size="13" font-weight="500">Standard</text>
+                <line x1="110" y1="88" x2="656" y2="88" stroke="var(--line2)" stroke-width="1" />
+                <circle cx="122" cy="88" r="6" fill="var(--fg)" />
+                <circle cx="248" cy="88" r="4" fill="var(--acc)" />
+                <circle cx="328" cy="88" r="6.5" fill="var(--acc)" />
+                <circle cx="394" cy="88" r="3.5" fill="var(--acc)" />
+                <text x="414" y="92" fill="var(--muted)" font-family="var(--mono)" font-size="11">20–90 minutes</text>
+
+                <text x="14" y="142" fill="var(--fg)" font-size="13" font-weight="500">Maximum</text>
+                <line x1="110" y1="138" x2="656" y2="138" stroke="var(--line2)" stroke-width="1" />
+                <circle cx="122" cy="138" r="6" fill="var(--fg)" />
+                <circle cx="290" cy="138" r="5" fill="var(--acc)" />
+                <circle cx="438" cy="138" r="3.5" fill="var(--acc)" />
+                <circle cx="548" cy="138" r="6" fill="var(--acc)" />
+                <circle cx="628" cy="138" r="4" fill="var(--acc)" />
+
+                <line x1="110" y1="168" x2="656" y2="168" stroke="var(--line)" stroke-width="1" />
+                <text x="122" y="182" text-anchor="middle" fill="var(--muted)" font-family="var(--mono)" font-size="10.5">Payment</text>
+                <text x="628" y="182" text-anchor="end" fill="var(--muted)" font-family="var(--mono)" font-size="10.5">1–3 days →</text>
+              </svg>
+            </div>
+            <p class="how-body">If the same amount leaves one wallet and reaches another a minute later, an observer can guess the link. Splitting the payout into uneven parts and spreading them over time makes that guess much harder. Fast is convenient. Standard is a good default. Maximum gives the most cover.</p>
+            <p class="how-note">For Standard and Maximum, keep B2 open: each part is delivered by your own device. If you close the page, delivery pauses and continues when you return.</p>
+          </section>
+
+          <section class="how-section" data-how-section="6">
+            <h2 class="how-h2">Nobody holds your money</h2>
+            <div class="how-diagram" data-testid="how-diagram-d">
+              <svg viewBox="0 0 680 156" role="img" aria-label="Atomic swap: either both sides complete or your SOL is refunded automatically">
+                <text x="14" y="48" fill="var(--muted)" font-family="var(--mono)" font-size="11">Swap completes</text>
+                <rect x="136" y="22" width="124" height="44" rx="8" fill="var(--raised)" stroke="var(--line2)" />
+                <text x="198" y="49" text-anchor="middle" fill="var(--fg)" font-size="13" font-weight="500">You pay</text>
+                <line x1="264" y1="44" x2="318" y2="44" stroke="var(--fg2)" stroke-width="1.5" />
+                <circle cx="342" cy="44" r="18" fill="var(--accSoft)" stroke="var(--acc)" stroke-width="1.5" />
+                <rect x="331" y="43" width="10" height="8" rx="1.5" fill="none" stroke="var(--fg)" stroke-width="1.4" />
+                <path d="M333.5 43 V40 a2.5 2.5 0 0 1 5 0 v3" fill="none" stroke="var(--fg)" stroke-width="1.4" />
+                <path d="M344 45 l3 3 l6 -7" fill="none" stroke="var(--accText)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                <line x1="366" y1="44" x2="418" y2="44" stroke="var(--fg2)" stroke-width="1.5" />
+                <path d="M412 39 L420 44 L412 49" fill="none" stroke="var(--fg2)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <rect x="424" y="22" width="236" height="44" rx="8" fill="var(--accSoft)" stroke="var(--acc)" />
+                <text x="542" y="49" text-anchor="middle" fill="var(--fg)" font-size="13" font-weight="500">You receive a private balance</text>
+
+                <text x="14" y="118" fill="var(--muted)" font-family="var(--mono)" font-size="11">Swap fails</text>
+                <rect x="136" y="92" width="124" height="44" rx="8" fill="var(--raised)" stroke="var(--line2)" />
+                <text x="198" y="119" text-anchor="middle" fill="var(--fg)" font-size="13" font-weight="500">You pay</text>
+                <path d="M264 106 C360 106, 360 132, 268 124" fill="none" stroke="var(--accText)" stroke-width="1.5" stroke-linecap="round" />
+                <path d="M275 119 L266 124 L274 130" fill="none" stroke="var(--accText)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <text x="366" y="121" fill="var(--accText)" font-family="var(--mono)" font-size="11.5">refunded automatically</text>
+              </svg>
+            </div>
+            <p class="how-body">Each swap is atomic: either both sides happen or neither does. This is enforced by a zero-knowledge circuit on chain, not by trust. If a market maker disappears or you send the wrong amount, your SOL comes back. Your transfer code lets you continue on any device.</p>
+          </section>
+
+          <section class="how-section" data-how-section="7">
+            <h2 class="how-h2">A wallet with a private balance</h2>
+            <p class="how-body">Besides sending from any wallet, you can keep SOL in a B2 wallet. It has a public Solana address and a private balance. Payments between B2 addresses are instant, and the chain shows neither side, nor the amount. The private key stays on your device.</p>
+          </section>
+
+          <section class="how-section" data-how-section="8">
+            <h2 class="how-h2">Who learns what</h2>
+            <div class="how-table-wrap">
+              <table class="how-table" data-testid="how-who-table">
+                <thead>
+                  <tr>
+                    <th>Who</th>
+                    <th>Learns</th>
+                    <th>Does not learn</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Anyone watching the chain</td>
+                    <td>The visible items above</td>
+                    <td>A direct on-chain link between sender and receiver (matching by amount and time is still possible)</td>
+                  </tr>
+                  <tr>
+                    <td>Market maker 1 (entry)</td>
+                    <td>The paying wallet, the amount, the time</td>
+                    <td>Where the money goes (by design; see below)</td>
+                  </tr>
+                  <tr>
+                    <td>Market maker 2 (exit)</td>
+                    <td>The receiving wallet, part amounts, times</td>
+                    <td>Where the money came from (by design; see below)</td>
+                  </tr>
+                  <tr>
+                    <td>The relay</td>
+                    <td>That a B2 transaction was submitted, and an IP address</td>
+                    <td>Owners, amounts, which transactions belong together</td>
+                  </tr>
+                  <tr>
+                    <td>RPC providers</td>
+                    <td>Addresses your device looks up, and an IP address; entry and exit use different providers</td>
+                    <td>Both ends through one provider</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="how-note mm-disclosure" data-testid="how-mm-disclosure">
+              <p>By design, the entry market maker sees the sender and the exit market maker sees the recipient. Neither needs to see both.</p>
+              <p>Today, in the launch phase, B2 operates both market makers. That means B2 itself could connect the two ends of a transfer. Independent operators will remove this, and until then you are trusting B2 not to.</p>
+            </div>
+          </section>
+
+          <section class="how-section" data-how-section="9">
+            <h2 class="how-h2">What B2 does not do</h2>
+            <ul class="how-list">
+              <li>It does not hide amounts or times of the public transfers at each end.</li>
+              <li>A single large, immediate transfer is easy to match by amount and time. Use Standard or Maximum, or split it yourself.</li>
+              <li>It is a beta: the code is not audited yet, the proving keys come from a single-party setup, and transfers are capped.</li>
+              <li>It does not hide your IP address from the relay, the RPC providers or the market makers. Use a VPN or Tor if that matters to you.</li>
+            </ul>
+          </section>
+
+          <section class="how-section" data-how-section="10">
+            <h2 class="how-h2">Fees</h2>
+            <p class="how-body" data-testid="how-fees">Fees are shown before you confirm.</p>
+          </section>
+
+          <section class="how-section how-closing" data-how-section="11">
+            <p class="how-body">Questions? The technical paper explains the cryptography in full.</p>
+            <div class="pills">
+              <button type="button" class="btn primary" data-testid="how-bottom-send"><span>Send privately</span><svg class="i"><use href="#i-arrow-right" /></svg></button>
+              <button type="button" class="btn secondary" data-testid="how-open-wallet">Open wallet</button>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section data-testid="screen-onboarding" class="screen solo" hidden>
+        <div class="solo-head">
+          <svg class="logo solo-logo"><use href="#logo" /></svg>
+          <h1 class="solo-title">B2 wallet</h1>
+          <p class="muted">No wallet on this computer yet.</p>
+        </div>
+        <div class="card form">
+          <button class="btn primary submit" data-testid="onboarding-create"><span>Create a new wallet</span><svg class="i"><use href="#i-arrow-right" /></svg></button>
+          <button class="btn secondary wide-secondary" data-testid="onboarding-restore">Restore from a recovery phrase</button>
+          <p class="muted small onboarding-sub" data-testid="onboarding-import-hint" hidden>Private key or recovery phrase</p>
+          <button class="connect-link" data-testid="onboarding-connect" hidden></button>
+          <div class="connect-list" data-testid="onboarding-wallets" hidden></div>
+          <div class="error-slot"></div>
+        </div>
+      </section>
+
+      <section data-testid="screen-import" class="screen solo" hidden>
+        <div class="solo-head">
+          <svg class="logo solo-logo"><use href="#logo" /></svg>
+          <h1 class="solo-title">Import wallet</h1>
+        </div>
+        <div class="card form">
+          <label class="field-label" for="import-secret">Private key or recovery phrase</label>
+          <div class="secret-input" data-import-input>
+            <textarea class="field area mono" id="import-secret" data-testid="import-secret" rows="3" autocomplete="off" spellcheck="false" aria-describedby="import-message"></textarea>
+            <button type="button" class="paste" data-testid="import-paste">Paste</button>
+          </div>
+          <p class="inline-message" id="import-message" data-testid="import-message" aria-live="polite"></p>
+          <button class="btn primary submit" data-testid="import-submit" disabled><span>Import</span><svg class="i"><use href="#i-arrow-right" /></svg></button>
+          <div class="error-slot"></div>
+          <button class="connect-link" data-testid="import-back">Back</button>
+        </div>
+      </section>
+
+      <section data-testid="screen-save-key" class="screen solo" hidden>
+        <div class="solo-head">
+          <svg class="logo solo-logo"><use href="#logo" /></svg>
+          <h1 class="solo-title">Save your private key</h1>
+          <p class="muted">This key is the only way to recover your wallet. B2 cannot reset it.</p>
+        </div>
+        <div class="card form" data-secrets="savekey">
+          <div class="tabs" role="tablist">
+            <button role="tab" class="tab" data-testid="savekey-tab-key" data-secrets-tab="key" aria-selected="true">Private key</button>
+            <button role="tab" class="tab" data-testid="savekey-tab-phrase" data-secrets-tab="phrase" aria-selected="false">Recovery phrase</button>
+          </div>
+          <div class="secret" data-secrets-panel="key" role="tabpanel">
+            <div class="secret-box">
+              <p class="secret-value mono" data-testid="savekey-key" data-secret-value="key"></p>
+              <button class="reveal" data-testid="savekey-reveal-key" data-reveal="key"><svg class="i"><use href="#i-eye" /></svg><span>Tap to reveal</span></button>
+            </div>
+            <button class="btn secondary compact" data-testid="savekey-copy-key" data-copy-secret="key"><svg class="i"><use href="#i-copy" /></svg><span data-copy-label>Copy</span></button>
+          </div>
+          <div class="secret" data-secrets-panel="phrase" role="tabpanel" hidden>
+            <div class="secret-box">
+              <p class="secret-value mono" data-testid="savekey-phrase" data-secret-value="phrase"></p>
+              <button class="reveal" data-testid="savekey-reveal-phrase" data-reveal="phrase"><svg class="i"><use href="#i-eye" /></svg><span>Tap to reveal</span></button>
+            </div>
+            <button class="btn secondary compact" data-testid="savekey-copy-phrase" data-copy-secret="phrase"><svg class="i"><use href="#i-copy" /></svg><span data-copy-label>Copy</span></button>
+          </div>
+          <p class="inline-message" data-testid="savekey-message" data-secrets-message aria-live="polite"></p>
+          <label class="tick"><input type="checkbox" data-testid="savekey-saved" /><span>I saved my private key</span></label>
+          <button class="btn primary submit" data-testid="savekey-continue" disabled><span>Continue to wallet</span><svg class="i"><use href="#i-arrow-right" /></svg></button>
+          <button class="connect-link" data-testid="savekey-skip">Skip for now</button>
+        </div>
+      </section>
+
+      <section data-testid="screen-stay-signed-in" class="screen solo" hidden>
+        <div class="solo-head">
+          <svg class="logo solo-logo"><use href="#logo" /></svg>
+          <h1 class="solo-title">Stay signed in?</h1>
+          <p class="muted">Skip the password on this device from now on.</p>
+        </div>
+        <div class="card form">
+          <button class="btn primary submit" data-testid="remove-password"><span>Remove password and stay signed in</span><svg class="i"><use href="#i-arrow-right" /></svg></button>
+          <button class="btn secondary wide-secondary" data-testid="keep-password">Keep my password</button>
+          <div class="error-slot"></div>
+        </div>
+      </section>
+
+      <section data-testid="screen-create" class="screen solo" hidden>
+        <div class="solo-head">
+          <svg class="logo solo-logo"><use href="#logo" /></svg>
+          <h1 class="solo-title">Create a wallet</h1>
+        </div>
+        <div class="card form">
+          <label class="field-label">Password <input class="field" data-testid="create-password" type="password" autocomplete="new-password" /></label>
+          <label class="field-label">Repeat password <input class="field" data-testid="create-password-repeat" type="password" autocomplete="new-password" /></label>
+          <button class="btn primary submit" data-testid="create-submit"><span>Create</span><svg class="i"><use href="#i-arrow-right" /></svg></button>
+          <div class="error-slot"></div>
+          <button class="btn secondary wide-secondary" data-testid="create-back">Back</button>
+        </div>
+      </section>
+
+      <section data-testid="screen-phrase" class="screen solo" hidden>
+        <div class="solo-head">
+          <svg class="logo solo-logo"><use href="#logo" /></svg>
+          <h1 class="solo-title">Your recovery phrase</h1>
+          <p class="muted">Write these words down, in order. They are shown only now. Anyone with them can spend your funds.</p>
+        </div>
+        <div class="card form">
+          <p class="phrase" data-testid="phrase"></p>
+          <button class="btn primary submit" data-testid="phrase-confirm"><span>I have written it down</span><svg class="i"><use href="#i-check" /></svg></button>
+          <div class="error-slot"></div>
+        </div>
+      </section>
+
+      <section data-testid="screen-restore" class="screen solo" hidden>
+        <div class="solo-head">
+          <svg class="logo solo-logo"><use href="#logo" /></svg>
+          <h1 class="solo-title">Restore a wallet</h1>
+        </div>
+        <div class="card form">
+          <label class="field-label">Recovery phrase <textarea class="field area mono" data-testid="restore-phrase" rows="3" cols="60" autocomplete="off" spellcheck="false"></textarea></label>
+          <label class="field-label">New password <input class="field" data-testid="restore-password" type="password" autocomplete="new-password" /></label>
+          <button class="btn primary submit" data-testid="restore-submit"><span>Restore</span><svg class="i"><use href="#i-arrow-right" /></svg></button>
+          <div class="error-slot"></div>
+          <button class="btn secondary wide-secondary" data-testid="restore-back">Back</button>
+        </div>
+      </section>
+
+      <section data-testid="screen-unlock" class="screen solo unlock" hidden>
+        <div class="solo-head">
+          <svg class="logo solo-logo"><use href="#logo" /></svg>
+          <h1 class="solo-title">Welcome back</h1>
+          <p class="muted">Unlock your wallet to sync and see your private balance.</p>
+        </div>
+        <div class="card form">
+          <p class="muted small">Wallet <span class="mono address-full" data-testid="unlock-address"></span></p>
+          <label class="field-label" data-unlock-password>Password <input class="field" data-testid="unlock-password" type="password" autocomplete="current-password" /></label>
+          <button class="btn primary submit" data-testid="unlock-submit" data-unlock-password><span>Unlock</span><svg class="i"><use href="#i-lock" /></svg></button>
+          <button class="btn primary submit" data-testid="unlock-device" hidden><span>Unlock with Face ID / Touch ID</span><svg class="i"><use href="#i-lock" /></svg></button>
+          <div class="error-slot"></div>
+          <button class="connect-link" data-testid="unlock-forgot" data-unlock-help hidden>Forgot password? Import with your private key</button>
+          <button class="connect-link" data-testid="unlock-different" data-unlock-help hidden>Use a different wallet</button>
+        </div>
+        <p class="fine"><svg class="i"><use href="#i-lock" /></svg>Your keys never leave this Mac.</p>
+      </section>
+
+      <section data-testid="screen-home" class="screen" hidden>
+        <h1 class="sr-only">Home</h1>
+        <button class="backup-banner" data-testid="backup-banner" hidden><svg class="i"><use href="#i-info" /></svg><span>Back up your private key. It is the only way to recover this wallet.</span><svg class="i"><use href="#i-arrow-right" /></svg></button>
+        <div class="hero">
+          <div class="solana-line">
+            <span class="label">Your Solana address</span>
+            <button class="address-copy" data-testid="home-copy-solana"><span class="mono" data-short="public"></span><span class="copy-label"><svg class="i"><use href="#i-copy" /></svg><span data-copy-label>Copy</span></span></button>
+            <span class="sr-only" data-testid="public-address"></span>
+          </div>
+          <p class="hero-line">
+            <span class="label"><span class="star" aria-hidden="true">*</span>Total balance</span>
+            <span class="updating" data-testid="home-updating" role="status" hidden><span class="spinner" aria-hidden="true"></span>Updating…</span>
+          </p>
+          <div class="big total" data-testid="home-total"><span class="num">–</span><span class="sym">SOL</span></div>
+          <p class="updating-note" data-testid="home-slow" hidden>This can take a moment the first time.</p>
+          <button class="deposit-card" data-testid="home-deposit-card" hidden><span class="row-name">Private deposit</span><span data-deposit-card-text></span><svg class="i"><use href="#i-arrow-right" /></svg></button>
+          <div class="balance-rows">
+            <div class="balance-row" data-testid="home-private">
+              <span class="row-name">Private <span class="chip chip-hidden"><svg class="i"><use href="#i-eye-off" /></svg>Only you see this</span></span>
+              <div class="big-balances" data-testid="private-balances"><button class="link more" data-testid="home-more" hidden></button></div>
+            </div>
+            <div class="balance-row" data-testid="home-public">
+              <span class="row-name">Public <span class="chip chip-visible"><svg class="i"><use href="#i-eye" /></svg>Anyone can see this</span></span>
+              <div class="rows figures" data-testid="public-balances"></div>
+              <button class="btn primary compact" data-testid="home-shield-public" hidden><svg class="i"><use href="#i-shield" /></svg><span>Make private</span></button>
+              <span class="muted small reserve-note" data-testid="home-public-reserve" hidden>Keep at least 0.005 SOL for fees</span>
+            </div>
+          </div>
+          <div class="pills">
+            <button class="btn primary" data-testid="home-add-funds" hidden><svg class="i"><use href="#i-arrow-down-left" /></svg><span>Add funds</span></button>
+            <button class="btn primary" data-testid="home-send"><svg class="i"><use href="#i-arrow-up-right" /></svg><span>Send</span></button>
+            <button class="btn secondary" data-testid="home-receive"><svg class="i"><use href="#i-arrow-down-left" /></svg><span>Receive</span></button>
+            <button class="btn secondary" data-testid="home-shield"><svg class="i"><use href="#i-shield" /></svg><span>Make private</span></button>
+            <button class="btn secondary" data-testid="home-unshield"><svg class="i"><use href="#i-exit" /></svg><span>Withdraw</span></button>
+          </div>
+          <span class="sr-only" data-testid="private-address"></span>
+        </div>
+        <div class="error-slot"></div>
+
+        <div class="activity-block">
+          <div class="section-head">
+            <span class="label"><span class="star" aria-hidden="true">*</span>Activity</span>
+            <h2 class="section-title">Your history</h2>
+            <p class="muted small">Decrypted on this device</p>
+          </div>
+          <div class="card list-card">
+            <div class="list" data-home-activity></div>
+            <p class="muted small empty" data-home-activity-empty>No activity yet.</p>
+          </div>
+          <button class="btn secondary" data-testid="home-activity">See all activity</button>
+        </div>
+        <button class="connect-link chain-link" data-testid="home-chain-link">What's visible on chain?</button>
+      </section>
+
+      <section data-testid="screen-add-funds" class="screen" hidden>
+        <div class="head">
+          <span class="label"><span class="star" aria-hidden="true">*</span>Add funds</span>
+          <h1 class="title">Add funds</h1>
+        </div>
+        <div class="tabs" role="tablist">
+          <button role="tab" class="tab" data-testid="add-tab-private" data-add-tab="private" aria-selected="true">Private deposit</button>
+          <button role="tab" class="tab" data-testid="add-tab-public" data-add-tab="public" aria-selected="false">Advanced</button>
+        </div>
+        <div class="card form add-panel" data-add-panel="private" role="tabpanel">
+          <div class="add-form" data-testid="add-form">
+            <label class="field-label">Amount <span class="with-suffix"><input class="field amount" data-testid="add-amount" inputmode="decimal" placeholder="0.0" autocomplete="off" /><span class="suffix">SOL</span></span></label>
+            <p class="hint" data-testid="add-limits"></p>
+            <p class="info-row" data-testid="add-quote"></p>
+            <p class="muted small" data-testid="add-exchange-warning">Send from your own wallet, not from an exchange. If the transfer cannot complete, your SOL is returned to the address it came from.</p>
+            <button class="btn primary submit" data-testid="add-start" disabled><span>Get deposit address</span><svg class="i"><use href="#i-arrow-right" /></svg></button>
+          </div>
+          <div class="add-pay" data-testid="add-pay" hidden>
+            <h2 class="card-title">Send exactly <span data-testid="add-pay-amount"></span> SOL to</h2>
+            <p class="mono address-full address-box" data-testid="add-address"></p>
+            <button class="btn primary submit" data-testid="add-copy"><span data-copy-label>Copy</span><svg class="i"><use href="#i-copy" /></svg></button>
+            <div class="qr" data-testid="add-qr"></div>
+            <p class="muted" data-testid="add-countdown"></p>
+            <p class="muted">Pay from any wallet or exchange withdrawal. On chain it looks like an ordinary transfer.</p>
+            <button class="btn secondary" data-testid="add-pay-localnet" hidden>Localnet: pay deposit</button>
+          </div>
+          <div class="add-progress" data-testid="add-progress" hidden>
+            <ol class="steps">
+              <li data-testid="add-step-received">Deposit received</li>
+              <li data-testid="add-step-adding">Adding to your private balance</li>
+              <li data-testid="add-step-done">Done</li>
+            </ol>
+            <div class="card form mp-refund" data-testid="add-refund-prompt" hidden>
+              <p class="muted">The deposit could not complete. Confirm where to return the SOL.</p>
+              <label class="field-label">Refund address <input class="field mono" data-testid="add-refund-address" autocomplete="off" spellcheck="false" /></label>
+              <button class="btn primary submit" data-testid="add-refund-confirm"><span>Return SOL</span></button>
+            </div>
+            <p data-testid="add-returned" hidden></p>
+            <p class="muted" data-testid="add-busy" hidden></p>
+            <button class="btn secondary" data-testid="add-new" hidden>New deposit</button>
+          </div>
+          <div class="error-slot"></div>
+        </div>
+        <div class="card form add-panel" data-add-panel="public" role="tabpanel" hidden>
+          <p class="mono address-full address-box" data-testid="add-solana-address"></p>
+          <button class="btn primary submit" data-testid="add-solana-copy"><span data-copy-label>Copy</span><svg class="i"><use href="#i-copy" /></svg></button>
+          <div class="qr" data-testid="add-solana-qr"></div>
+          <p class="muted small">Anything sent here shows as Public. Use Make private to move it into your private balance; that step is visible on chain.</p>
+          <button class="btn secondary" data-testid="add-open-shield">Make private</button>
+        </div>
+        <div class="mm-disclosure muted small" data-testid="add-mm-disclosure">
+          <p>By design, the entry market maker sees the sender and the exit market maker sees the recipient. Neither needs to see both.</p>
+          <p>Today, in the launch phase, B2 operates both market makers. That means B2 itself could connect the two ends of a transfer. Independent operators will remove this, and until then you are trusting B2 not to.</p>
+        </div>
+      </section>
+
+      <section data-testid="screen-send" class="screen" hidden>
+        <div class="head">
+          <span class="label"><span class="star" aria-hidden="true">*</span>Send</span>
+          <h1 class="title">Send in private</h1>
+          <p class="subline">From your private balance to any B2 address. The chain shows neither of you, nor the amount, nor the token.</p>
+        </div>
+        <div class="grid">
+          <div class="card form">
+            <div class="form-body" data-form="send">
+              <label class="field-label">To <input class="field mono" data-testid="send-to" autocomplete="off" spellcheck="false" placeholder="b2:" /></label>
+              <div class="note solana-detected" data-testid="send-solana-detected" hidden>
+                <p>This is a Solana address.</p>
+                <div class="pills">
+                  <button type="button" class="btn primary compact" data-testid="send-solana-privately">Send privately</button>
+                  <button type="button" class="btn secondary compact" data-testid="send-solana-withdraw">Withdraw to it</button>
+                </div>
+                <p class="muted small">Withdraw to it is visible on chain.</p>
+              </div>
+              <p class="hint" data-testid="send-b2-hint">A B2 address starts with b2:. To pay a normal Solana address, withdraw instead: that address and the amount will be visible.</p>
+              <div class="pair">
+                <label class="field-label token">Token <select class="field" data-testid="send-asset"></select></label>
+                <label class="field-label grow">Amount <input class="field amount" data-testid="send-amount" inputmode="decimal" placeholder="0.0" /></label>
+              </div>
+              <p class="hint" data-line="send"></p>
+              <p class="info-row fee" data-fee-static="send"><span class="muted">Network fee:</span><span>Paid by the B2 relay</span></p>
+              <div class="review" data-review="send" data-testid="send-review" hidden><p class="info-row"><span class="muted">Amount</span><span data-review-amount></span></p><p class="info-row"><span class="muted">Pool fee</span><span data-review-pool></span></p><p class="info-row"><span class="muted">Network fee</span><span data-review-network></span></p><p class="info-row"><span class="muted" data-review-total-label>Total</span><span data-review-total></span></p></div>
+              <button class="btn primary submit" data-testid="send-submit"><span data-label>Send</span><svg class="i"><use href="#i-arrow-right" /></svg></button>
+              <p class="hint" data-keys-loading="send" hidden>Downloading the proving keys, about 19 MB, once per device.</p>
+              <div class="note" data-keys="send" hidden><p data-keys-text></p><button class="btn secondary compact" data-testid="send-keys-retry" hidden>Try again</button></div>
+              <div class="error-slot"></div>
+              <p class="fine"><svg class="i"><use href="#i-cpu" /></svg>The zero-knowledge proof is made on this device.</p>
+            </div>
+            <div class="done" data-done="send" hidden>
+              <span class="check"><svg class="i"><use href="#i-check" /></svg></span>
+              <h2 class="done-title" data-done-title>Sent</h2>
+              <p class="done-line" data-done-line></p>
+              <p class="done-text" data-done-text>The chain shows that a B2 transfer happened. It does not show you, the receiver, the amount or the token.</p>
+              <div class="pills">
+                <button class="btn primary" data-testid="send-again">Send another</button>
+                <button class="btn secondary" data-testid="send-home">Back to home</button>
+              </div>
+            </div>
+          </div>
+          <aside class="card chain">
+            <h2 class="card-title">What the chain will show</h2>
+            <ul class="chain-rows">
+              <li><span>That you sent anything</span><span class="chip chip-hidden"><svg class="i"><use href="#i-eye-off" /></svg>Hidden</span></li>
+              <li><span>Who received it</span><span class="chip chip-hidden"><svg class="i"><use href="#i-eye-off" /></svg>Hidden</span></li>
+              <li><span>The amount</span><span class="chip chip-hidden"><svg class="i"><use href="#i-eye-off" /></svg>Hidden</span></li>
+              <li><span>The token</span><span class="chip chip-hidden"><svg class="i"><use href="#i-eye-off" /></svg>Hidden</span></li>
+              <li><span>That someone made a B2 transfer</span><span class="chip chip-visible"><svg class="i"><use href="#i-eye" /></svg>Visible</span></li>
+            </ul>
+            <div class="info">
+              <span class="badge"><svg class="i"><use href="#i-wallet" /></svg></span>
+              <div><p class="info-title">Who puts it on chain</p><p class="muted">A separate fee payer submits the transfer and pays the fee, so no account of yours appears.</p></div>
+            </div>
+            <div class="info">
+              <span class="badge"><svg class="i"><use href="#i-user" /></svg></span>
+              <div><p class="info-title">What the receiver learns</p><p class="muted">The amount and the token. Not your address, your balance or your other transfers.</p></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section data-testid="screen-receive" class="screen" hidden>
+        <div class="head">
+          <span class="label"><span class="star" aria-hidden="true">*</span>Receive</span>
+          <h1 class="title">Receive</h1>
+        </div>
+        <div class="receive-cards">
+          <div class="card form" data-testid="receive-solana">
+            <h2 class="card-title">From Phantom, an exchange or any wallet</h2>
+            <button class="btn primary submit" data-testid="receive-deposit" hidden><span>Deposit privately</span><svg class="i"><use href="#i-arrow-right" /></svg></button>
+            <p class="mono address-full address-box" data-testid="receive-solana-address"></p>
+            <div class="qr" data-testid="receive-qr" hidden></div>
+            <button class="btn primary submit" data-testid="receive-solana-copy"><span data-copy-label>Copy</span><svg class="i"><use href="#i-copy" /></svg></button>
+            <p class="muted small">It arrives as Public. Tap Make private to move it into your private balance.</p>
+          </div>
+          <div class="card form" data-testid="receive-b2">
+            <h2 class="card-title">From another B2 wallet</h2>
+            <p class="mono address-full address-box" data-testid="receive-address"></p>
+            <button class="btn secondary submit" data-testid="receive-copy"><span data-copy-label>Copy</span><svg class="i"><use href="#i-copy" /></svg></button>
+            <p class="muted small">Instant and fully private. Other wallets do not recognise this address.</p>
+          </div>
+        </div>
+      </section>
+
+      <section data-testid="screen-shield" class="screen" hidden>
+        <div class="head">
+          <span class="label"><span class="star" aria-hidden="true">*</span>Make private</span>
+          <h1 class="title">Make private</h1>
+          <p class="subline">Move tokens from your public account into your private balance. This step is visible on chain. Everything after it is not.</p>
+        </div>
+        <div class="grid">
+          <div class="card form">
+            <div class="form-body" data-form="shield">
+              <div class="info-row account">
+                <p class="field-label">From</p>
+                <div class="account-row">
+                  <span class="account-name">Public account</span>
+                  <span class="mono muted" data-testid="shield-public-address"></span>
+                  <span class="chip chip-visible"><svg class="i"><use href="#i-eye" /></svg>Visible</span>
+                </div>
+                <div class="rows compact-rows" data-testid="shield-public-balances"></div>
+              </div>
+              <div class="pair">
+                <label class="field-label token">Token <select class="field" data-testid="shield-asset"></select></label>
+                <label class="field-label grow">Amount <input class="field amount" data-testid="shield-amount" inputmode="decimal" placeholder="0.0" /></label>
+              </div>
+              <p class="hint" data-testid="shield-cap-hint"></p>
+              <p class="hint" data-line="shield"></p>
+              <div class="info-row account to-private">
+                <p class="field-label">To</p>
+                <div class="account-row">
+                  <span class="account-name">Private balance</span>
+                  <span class="mono muted" data-short="private"></span>
+                  <span class="chip chip-hidden"><svg class="i"><use href="#i-eye-off" /></svg>Hidden</span>
+                </div>
+              </div>
+              <p class="info-row fee" data-fee-static="shield"><span class="muted">Network fee:</span><span>Paid from your public account</span></p>
+              <div class="review" data-review="shield" data-testid="shield-review" hidden><p class="info-row"><span class="muted">Amount</span><span data-review-amount></span></p><p class="info-row"><span class="muted">Pool fee</span><span data-review-pool></span></p><p class="info-row"><span class="muted">Network fee</span><span data-review-network></span></p><p class="info-row"><span class="muted" data-review-total-label>Total</span><span data-review-total></span></p></div>
+              <button class="btn primary submit" data-testid="shield-submit"><span data-label>Make private</span><svg class="i"><use href="#i-arrow-right" /></svg></button>
+              <p class="hint" data-keys-loading="shield" hidden>Downloading the proving keys, about 19 MB, once per device.</p>
+              <div class="note" data-keys="shield" hidden><p data-keys-text></p><button class="btn secondary compact" data-testid="shield-keys-retry" hidden>Try again</button></div>
+              <div class="error-slot"></div>
+              <p class="fine"><svg class="i"><use href="#i-cpu" /></svg>The zero-knowledge proof is made on this device.</p>
+            </div>
+            <div class="done" data-done="shield" hidden>
+              <span class="check"><svg class="i"><use href="#i-check" /></svg></span>
+              <h2 class="done-title" data-done-title>Made private</h2>
+              <p class="done-line" data-done-line></p>
+              <p class="done-text" data-done-text>This step was public: the chain shows your public account, the amount and the token. What you do with the funds from here is hidden.</p>
+              <div class="pills">
+                <button class="btn primary" data-testid="shield-send">Send in private</button>
+                <button class="btn secondary" data-testid="shield-again">Make more private</button>
+              </div>
+            </div>
+          </div>
+          <aside class="card chain">
+            <h2 class="card-title">What the chain will show</h2>
+            <ul class="chain-rows">
+              <li><span>Your public account address</span><span class="chip chip-visible"><svg class="i"><use href="#i-eye" /></svg>Visible</span></li>
+              <li><span>The amount and the token</span><span class="chip chip-visible"><svg class="i"><use href="#i-eye" /></svg>Visible</span></li>
+              <li><span>When you made it private</span><span class="chip chip-visible"><svg class="i"><use href="#i-eye" /></svg>Visible</span></li>
+              <li><span>Your B2 address</span><span class="chip chip-hidden"><svg class="i"><use href="#i-eye-off" /></svg>Hidden</span></li>
+              <li><span>Everything you send and receive afterwards</span><span class="chip chip-hidden"><svg class="i"><use href="#i-eye-off" /></svg>Hidden</span></li>
+            </ul>
+            <div class="info">
+              <span class="badge"><svg class="i"><use href="#i-clock" /></svg></span>
+              <div><p class="info-title">For better cover</p><p class="muted">Make funds private ahead of time, not right before you send. The longer funds sit, the less the timing says.</p></div>
+            </div>
+            <div class="info">
+              <span class="badge"><svg class="i"><use href="#i-arrow-down-left" /></svg></span>
+              <div><p class="info-title">A way in that shows nothing</p><p class="muted">Being paid by another B2 address has no public step. Share your address instead.</p></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section data-testid="screen-unshield" class="screen" hidden>
+        <div class="head">
+          <span class="label"><span class="star" aria-hidden="true">*</span>Withdraw</span>
+          <h1 class="title">Withdraw</h1>
+          <p class="subline">Move tokens from your private balance to a normal Solana address. That address, the amount and the token are visible on chain.</p>
+        </div>
+        <div class="grid">
+          <div class="card form">
+            <div class="form-body" data-form="unshield">
+              <div class="info-row account">
+                <p class="field-label">From</p>
+                <div class="account-row">
+                  <span class="account-name">Private balance</span>
+                  <span class="mono muted" data-short="private"></span>
+                  <span class="chip chip-hidden"><svg class="i"><use href="#i-eye-off" /></svg>Hidden</span>
+                </div>
+              </div>
+              <label class="field-label">To <input class="field mono" data-testid="unshield-to" autocomplete="off" spellcheck="false" placeholder="A Solana address" /></label>
+              <button class="text-button left" data-testid="unshield-own">Use my public account</button>
+              <div class="pair">
+                <label class="field-label token">Token <select class="field" data-testid="unshield-asset"></select></label>
+                <label class="field-label grow">Amount <input class="field amount" data-testid="unshield-amount" inputmode="decimal" placeholder="0.0" /></label>
+              </div>
+              <p class="hint" data-line="unshield"></p>
+              <label class="check-label" data-mainnet hidden><span><input type="checkbox" data-testid="unshield-self-rescue" /> Pay the fee from my public account</span></label>
+              <p class="info-row fee" data-fee-static="unshield"><span class="muted">Network fee:</span><span class="fee-relay">Paid by the B2 relay</span><span class="fee-self">Paid from your public account</span></p>
+              <div class="review" data-review="unshield" data-testid="unshield-review" hidden><p class="info-row"><span class="muted">Amount</span><span data-review-amount></span></p><p class="info-row"><span class="muted">Pool fee</span><span data-review-pool></span></p><p class="info-row"><span class="muted">Network fee</span><span data-review-network></span></p><p class="info-row"><span class="muted" data-review-total-label>Total</span><span data-review-total></span></p></div>
+              <button class="btn primary submit" data-testid="unshield-submit"><span data-label>Withdraw</span><svg class="i"><use href="#i-arrow-right" /></svg></button>
+              <p class="hint" data-keys-loading="unshield" hidden>Downloading the proving keys, about 19 MB, once per device.</p>
+              <div class="note" data-keys="unshield" hidden><p data-keys-text></p><button class="btn secondary compact" data-testid="unshield-keys-retry" hidden>Try again</button></div>
+              <div class="error-slot"></div>
+              <p class="fine"><svg class="i"><use href="#i-cpu" /></svg>The zero-knowledge proof is made on this device.</p>
+              <div class="info-row stacked">
+                <span class="account-name">Your public account holds</span>
+                <div class="rows compact-rows" data-testid="unshield-public-balances"></div>
+              </div>
+            </div>
+            <div class="done" data-done="unshield" hidden>
+              <span class="check"><svg class="i"><use href="#i-check" /></svg></span>
+              <h2 class="done-title" data-done-title>Withdrawn</h2>
+              <p class="done-line" data-done-line></p>
+              <p class="done-text" data-done-text></p>
+              <div class="pills">
+                <button class="btn primary" data-testid="unshield-home">Back to home</button>
+                <button class="btn secondary" data-testid="unshield-again">Withdraw more</button>
+              </div>
+            </div>
+          </div>
+          <aside class="card chain">
+            <h2 class="card-title">What the chain will show</h2>
+            <ul class="chain-rows">
+              <li><span>The receiving address</span><span class="chip chip-visible"><svg class="i"><use href="#i-eye" /></svg>Visible</span></li>
+              <li><span>The amount and the token</span><span class="chip chip-visible"><svg class="i"><use href="#i-eye" /></svg>Visible</span></li>
+              <li><span>When you withdrew</span><span class="chip chip-visible"><svg class="i"><use href="#i-eye" /></svg>Visible</span></li>
+              <li><span>Your B2 address</span><span class="chip chip-hidden"><svg class="i"><use href="#i-eye-off" /></svg>Hidden</span></li>
+              <li><span>What you did before</span><span class="chip chip-hidden"><svg class="i"><use href="#i-eye-off" /></svg>Hidden</span></li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <section data-testid="screen-activity" class="screen" hidden>
+        <div class="head">
+          <span class="label"><span class="star" aria-hidden="true">*</span>Activity</span>
+          <h1 class="title">Activity</h1>
+          <p class="subline">Decrypted on this device</p>
+        </div>
+        <div class="card list-card">
+          <div class="list" data-testid="activity"></div>
+          <p class="muted empty" data-activity-empty hidden>Nothing yet.</p>
+        </div>
+        <button class="btn secondary centered" data-testid="activity-refresh">Refresh</button>
+      </section>
+
+      <section data-testid="screen-rpc" class="screen solo" hidden>
+        <div class="solo-head">
+          <svg class="logo solo-logo"><use href="#logo" /></svg>
+          <h1 class="solo-title">Your RPC</h1>
+        </div>
+        <div class="card form">
+          <label class="field-label">RPC address <input class="field mono" data-testid="rpc-url" autocomplete="off" spellcheck="false" placeholder="https://" /></label>
+          <p class="hint">Your RPC provider sees your network address and your public-account reads. Use your own, for example a free key from an RPC provider.</p>
+          <button class="btn primary submit" data-testid="rpc-save"><span>Continue</span><svg class="i"><use href="#i-arrow-right" /></svg></button>
+          <div class="error-slot"></div>
+        </div>
+      </section>
+
+      <section data-testid="screen-settings" class="screen solo" hidden>
+        <div class="solo-head">
+          <h1 class="solo-title">Settings</h1>
+        </div>
+        <div class="card form">
+          <label class="field-label" data-rpc-setting>RPC <input class="field mono" data-testid="settings-rpc" autocomplete="off" spellcheck="false" /></label>
+          <p class="hint" data-mainnet data-rpc-setting hidden>Your RPC provider sees your network address and your public-account reads. Use your own, for example a free key from an RPC provider.</p>
+          <button class="btn primary submit" data-testid="settings-rpc-save" data-rpc-setting><span>Save</span><svg class="i"><use href="#i-check" /></svg></button>
+          <div class="error-slot"></div>
+          <p class="fine" data-settings-saved></p>
+          <div class="kv"><span class="field-label">Fee sponsor</span><code class="mono address-full" data-testid="settings-sponsor"></code></div>
+          <div class="kv"><span class="field-label">Indexer</span><code class="mono address-full" data-testid="settings-indexer"></code></div>
+          <button class="btn secondary wide-secondary" data-testid="settings-lock">Lock</button>
+          <button class="btn secondary wide-secondary" data-testid="settings-remove" hidden>Remove wallet from this browser</button>
+          <div class="settings-wallet" data-settings-wallet hidden>
+            <button class="backup-banner" data-testid="settings-derived-notice" hidden><svg class="i"><use href="#i-info" /></svg><span>Back up your private key now</span><svg class="i"><use href="#i-arrow-right" /></svg></button>
+            <button class="btn secondary wide-secondary" data-testid="settings-backup" hidden>Back up private key</button>
+            <div class="toggles" data-testid="settings-protection" hidden>
+              <label class="toggle"><input type="checkbox" data-testid="settings-require-uv" /><span>Require Face ID / Touch ID to send, withdraw, make private and show the private key</span></label>
+              <label class="toggle"><input type="checkbox" data-testid="settings-lock-close" /><span>Lock when I close the tab</span></label>
+            </div>
+            <button class="btn secondary wide-secondary sign-out" data-testid="settings-signout">Sign out of this device</button>
+          </div>
+        </div>
+      </section>
+
+      <dialog class="sheet" data-testid="chain-sheet" aria-labelledby="chain-title">
+        <div class="sheet-head">
+          <h2 class="sheet-title" id="chain-title">What the chain shows about you</h2>
+          <button class="connect-link" data-testid="chain-close">Close</button>
+        </div>
+        <ul class="chain-rows">
+          <li><span>What your public account made private and withdrew</span><span class="chip chip-visible"><svg class="i"><use href="#i-eye" /></svg>Visible</span></li>
+          <li><span>That you sent or received anything in private</span><span class="chip chip-hidden"><svg class="i"><use href="#i-eye-off" /></svg>Hidden</span></li>
+          <li><span>Who you paid and who paid you</span><span class="chip chip-hidden"><svg class="i"><use href="#i-eye-off" /></svg>Hidden</span></li>
+          <li><span>The amounts and tokens you moved</span><span class="chip chip-hidden"><svg class="i"><use href="#i-eye-off" /></svg>Hidden</span></li>
+          <li><span>What you hold now</span><span class="chip chip-hidden"><svg class="i"><use href="#i-eye-off" /></svg>Hidden</span></li>
+        </ul>
+      </dialog>
+
+      <dialog class="sheet" data-testid="backup-sheet" data-secrets="backup" aria-labelledby="backup-title">
+        <div class="sheet-head">
+          <h2 class="sheet-title" id="backup-title">Back up your wallet</h2>
+          <button class="connect-link" data-testid="backup-close">Close</button>
+        </div>
+        <div class="tabs" role="tablist">
+          <button role="tab" class="tab" data-testid="backup-tab-key" data-secrets-tab="key" aria-selected="true">Private key</button>
+          <button role="tab" class="tab" data-testid="backup-tab-phrase" data-secrets-tab="phrase" aria-selected="false">Recovery phrase</button>
+        </div>
+        <div class="secret" data-secrets-panel="key" role="tabpanel">
+          <div class="secret-box">
+            <p class="secret-value mono" data-testid="backup-key" data-secret-value="key"></p>
+            <button class="reveal" data-testid="backup-reveal-key" data-reveal="key"><svg class="i"><use href="#i-eye" /></svg><span>Tap to reveal</span></button>
+          </div>
+          <button class="btn secondary compact" data-testid="backup-copy-key" data-copy-secret="key"><svg class="i"><use href="#i-copy" /></svg><span data-copy-label>Copy</span></button>
+        </div>
+        <div class="secret" data-secrets-panel="phrase" role="tabpanel" hidden>
+          <div class="secret-box">
+            <p class="secret-value mono" data-testid="backup-phrase" data-secret-value="phrase"></p>
+            <button class="reveal" data-testid="backup-reveal-phrase" data-reveal="phrase"><svg class="i"><use href="#i-eye" /></svg><span>Tap to reveal</span></button>
+          </div>
+          <button class="btn secondary compact" data-testid="backup-copy-phrase" data-copy-secret="phrase"><svg class="i"><use href="#i-copy" /></svg><span data-copy-label>Copy</span></button>
+        </div>
+        <p class="inline-message" data-testid="backup-message" data-secrets-message aria-live="polite"></p>
+        <label class="tick"><input type="checkbox" data-testid="backup-saved" /><span>I saved it</span></label>
+      </dialog>
+
+      <dialog class="sheet" data-testid="different-sheet" aria-labelledby="different-title">
+        <h2 class="sheet-title" id="different-title">Use a different wallet?</h2>
+        <p class="muted">This removes the locked wallet from this device. Without its private key or password it cannot be recovered.</p>
+        <p class="muted" data-testid="different-transfer" hidden>Your Send privately transfer stays on this device.</p>
+        <label class="tick"><input type="checkbox" data-testid="different-check" /><span>Remove the locked wallet</span></label>
+        <button class="btn primary submit" data-testid="different-confirm" disabled><span>Use a different wallet</span></button>
+        <button class="btn secondary wide-secondary" data-testid="different-cancel">Cancel</button>
+        <p class="inline-message" data-testid="different-message" aria-live="polite"></p>
+      </dialog>
+
+      <dialog class="sheet" data-testid="signout-sheet" aria-labelledby="signout-title">
+        <h2 class="sheet-title" id="signout-title">Sign out of this device?</h2>
+        <p class="muted">This wallet can only be recovered with its private key.</p>
+        <label class="tick"><input type="checkbox" data-testid="signout-check" /><span>I have my private key</span></label>
+        <button class="btn primary submit sign-out" data-testid="signout-confirm" disabled><span>Sign out</span></button>
+        <button class="btn secondary wide-secondary" data-testid="signout-cancel">Cancel</button>
+        <p class="inline-message" data-testid="signout-message" aria-live="polite"></p>
+      </dialog>
+    </main>
+  </body>
+</html>

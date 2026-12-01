@@ -1,0 +1,10 @@
+# The web wallet on Cloudflare Pages (project b2-app). Deployed from this
+# directory, so the feed's Function (functions/feed) goes with the build:
+#   wrangler pages deploy (run in apps/web; dist is the build output)
+name = "b2-app"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-11-20"
+
+[[r2_buckets]]
+binding = "FEED"
+bucket_name = "b2-feed"

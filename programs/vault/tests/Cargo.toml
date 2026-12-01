@@ -1,0 +1,33 @@
+[package]
+name = "vault-tests"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish = false
+autotests = false
+
+[dependencies]
+anyhow = { workspace = true }
+serde_json = { workspace = true }
+solana-address = { workspace = true }
+solana-instruction = { workspace = true }
+solana-keypair = { workspace = true }
+solana-signature = { workspace = true }
+solana-signer = { workspace = true }
+spr-client = { workspace = true, features = ["reqwest", "solana-rpc"] }
+spr-interface = { workspace = true }
+spr-keypair = { workspace = true }
+spr-program = { workspace = true, features = ["client"] }
+spr-transaction = { workspace = true }
+xark = { workspace = true }
+spr-hasher = { workspace = true }
+timelock-escrow-program = { path = "../base", features = ["circuits"] }
+vault-program = { path = "../program", features = ["circuits", "test-keys"] }
+
+[[test]]
+name = "gate"
+path = "gate.rs"
+
+[[test]]
+name = "vault"
+path = "vault.rs"

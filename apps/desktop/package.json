@@ -1,0 +1,23 @@
+{
+  "name": "b2-desktop",
+  "version": "0.1.1",
+  "private": true,
+  "type": "module",
+  "description": "B2 desktop app: an Electron shell around b2-core (localnet prototype).",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "build": "node scripts/build.ts",
+    "package": "node scripts/build.ts && node scripts/package.ts"
+  },
+  "dependencies": {
+    "@noble/hashes": "2.4.0",
+    "@solana/kit": "8.3.0",
+    "b2-core": "workspace:*",
+    "cborg": "6.2.1"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.0",
+    "@fontsource/inter": "5.3.0",
+    "electron": "45.5.0"
+  }
+}

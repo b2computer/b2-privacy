@@ -1,0 +1,22 @@
+{
+  "name": "b2-web",
+  "version": "0.1.1",
+  "private": true,
+  "type": "module",
+  "description": "The B2 web wallet: the desktop app's screens over an engine in a Web Worker, with the vault and pool proofs made in the page.",
+  "scripts": {
+    "build": "node scripts/build.ts"
+  },
+  "dependencies": {
+    "@heliuslabs/spr-web-prover": "0.7.0-alpha",
+    "@noble/hashes": "2.4.0",
+    "@scure/bip39": "2.4.0",
+    "@solana/kit": "8.3.0",
+    "b2-core": "workspace:*",
+    "b2-settlement-client": "workspace:*",
+    "b2-settlement-crypto": "workspace:*",
+    "buffer": "6.0.3",
+    "cborg": "6.2.1",
+    "hash-wasm": "4.13.0"
+  }
+}

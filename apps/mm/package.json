@@ -1,0 +1,25 @@
+{
+  "name": "b2-mm",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SKAS (split-key atomic settlement) market maker: public SOL for private B2 notes (entry), private notes for public SOL (exit). Localnet only.",
+  "exports": {
+    ".": {
+      "types": "./src/service.ts",
+      "default": "./src/service.ts"
+    }
+  },
+  "scripts": {
+    "start": "node --experimental-transform-types --no-warnings --import ../../scripts/resolve-ts.mjs src/main.ts"
+  },
+  "dependencies": {
+    "@solana/kit": "8.3.0",
+    "b2-core": "workspace:*",
+    "b2-settlement-client": "workspace:*",
+    "b2-settlement-crypto": "workspace:*"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

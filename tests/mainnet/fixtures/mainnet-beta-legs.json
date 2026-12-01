@@ -1,0 +1,190 @@
+{
+ "note": "A shield and an unshield of the mainnet vault program, as b2-core caches them. Program, state and well-known accounts are kept; every other account key (also inside instruction data) and every signature is replaced with a random value.",
+ "records": [
+  {
+   "version": 2,
+   "signature": "nrWKzxkkd52mxnzaHjNiD4fvMxdb3sW8KzKvw32HESu71sZHeSKk8GFfN5qZBG82LK2ya2HBkuavszkFojHq8zn",
+   "slot": "474594320",
+   "err": null,
+   "accountKeys": [
+    "AGRvJ1tQzvrgiGKf5yEMsqAR39ZSTY7hbJ9mn1123nPV",
+    "Dcm3gGwQw6sapBQRA5nBQ7AjAkTw27WZ3BXVoxxLuZUQ",
+    "777pvSGe5LaBd9nCczvE2FXEauiwtfGJ5XRpjKyniGor",
+    "B2jzvP9AXmgZENoWgAmEZpQKSN3C8AMjN2McqA6xNo8h",
+    "CiNmas621VuyofiDSrEPfTXHKrdZuB6jMKECyNiMpLXE",
+    "11111111111111111111111111111111",
+    "E8bEh76PeW959PQTa27YkzZhhkPcgBJwegY6QW43zmz6",
+    "H1i7Fpy9LydKCLScP9YYwUfpnfa6Cxf7Z4Dzpfrc5U22",
+    "ring1GaLCuJnkUMVkX2JeZLTTX17wKsV4fZmPVzXANW"
+   ],
+   "instructions": [
+    {
+     "programIdIndex": 6,
+     "accounts": [
+      0,
+      0,
+      2,
+      8,
+      5,
+      2,
+      1,
+      7,
+      4,
+      0,
+      3
+     ],
+     "data": "12HfkUWHYu5Dj87smWD8FXpjmp2ZacCN6n3k1eWySGdpwgGDHSLtnt9JFMYk1zr8DPCF2xee3txQEq6q4kUAx7G7qPamLLAXQWTQwtGsLMJXRR6Js6SwtoXwkuLJt1wLjEgnLNN4vA1HDKXgCLViQtg7DVkn1Jh7fBMViFA11LXZNkrpSWA3tPr7Tto97Ts5fAVY9uU7jPUScukaSfyP8tQjQvcATjzb4MJCwoBKUaHQJzFq7Ae8Lr7pAmU6AFpt8f3n8RQjNTyzYmFQNgfQvCJ7fZHhhqt4B3z9Bq2YWMGE7cM5N56LUfycNx4rQhacqEKas1MtmuKG5YAZxqLCsiBP7edjwwHzFDDooiojed4nKVsx72stdCJontqVZmrh9QJeyDSE1CU1uvrsKYVba6Sp9nyTBcGYkt5mhNTKUvY5Xsqf88YWpRJnsDY5rUGkJsYWV87m4jgS8TaLUS1A8MRxv8ktVo5kW3fWpeX4oZHh9Kk5gYatQLkDEjE6Eu8n8xKuF9B8DW85S52ADxeYEvX1pPrHtuuZisEFAyEKvYkgTYMgNYLENGm9H7AVveUMcY6pvV2TES3pNP494QGvk3Aqbhra7FhBjjQc5zjBW8othqwRYaHXqYxmKBdW2GqikRoSUsbSeMFMgrZBu59GpZYdud1FfmvqD6YJq3e2SL4W4Vmrx4sL6QdrzYqPzRXr3w9gy1UKtYuuHyPxD98U9vH34ZTFXX52FJUuUAvCjqNNNhG6a5fXMUTHiQK2YgzTkGGiy3U2J3ZaSXFGVVHhqyVSfZ47fwWPZ9ZhwTZjaB26LzKfWHBd2ca7woQnN6uksVkDbN3PMEAqdVVjyNDWdPZhbkTsqzb7zcFA4VBX1driDw3pjRjbitkFkZaMPqFJmzMtS745WeGCNimFwUdSRUz9W5Kzz9beqy4iWcfxM1FbFmuPCMYhec5JAzpZjmMaVgNV98WXPgkYmgQAjWFMNsHx7bGjFYGvGEDaPwGCcuwAGuhE3oh6ma5umQ7c6YrPeHbSREQWCtZW7mxWdHvg4FeH7KyyJn6oQthtZhtjnhptwJSwuoKyjDbpofpLRFY1ZMAcZVcaeyxb3Gr2bqLydWpS6niTnitNNWET2ATC2GhUiWBEL7LwdnTj163DSwYkdFBruxcaF9KgDuj29DUgDfVV6npZSxGdFd2TEkvhn4TrKYUwKMBXvJqX588cAAc1WWgJBpA7SeERU4G6swPyNJWqnzzaLddhtZHxrgn7SE7oAJExkef2tQhwUz3QHFbPKLTuoY7PFcW4kLf4LaPYQTeGF2w4L9wyXQLesLYAtP4qpFs8PBCuyihJ4cQ27RVu8FsB76QJo1c6zYagT2qoTDg6WgTtY6citc3RsCgFTe5LGwMsV",
+     "stackHeight": 1
+    }
+   ],
+   "innerInstructions": [
+    {
+     "index": 0,
+     "instructions": [
+      {
+       "programIdIndex": 8,
+       "accounts": [
+        0,
+        2,
+        8,
+        5,
+        2,
+        1,
+        7,
+        4,
+        0
+       ],
+       "data": "2K6R3Qyh1hGK8vXVTDCFwCyX75FmuWv1QBqLWfa7tvT1dHqV1BWqfPywp8NmcSkVYLfuefeE9B3tg2X4NJU2z5Li6EiP1WBviiZEJkoUtmeie5NtsbVbcRpSbFhvnps9eJLFi6qHsXktM8ECae2WPkJpfQ1SNoL8ZxArMkbbLJHmG7sZa5kp55TAVcSLE6hh51nL3nSt2RU27nSdQ5xy9oWNuP66UDQjJvJfHwu672h5uGdH4AWbaCeisfKRtuDgKKeeq7eKMgD5nogF3aGV5nSsoFhFBY4yFYSYDLpyPDSwDL9vsPQPv9J8Pt9xJaUfww7X8kfQGmEWQa4UbTGspHcs2pF98uvVVsfmXQZyCbTEeiGEPjhecYq4HLZhJnkXy5GJzYKYngtHs85nDEsahsWsWRA7UEYxeUEgSdSoesMKAAj7jUVoDJJmzFZjKX3JRfuYWFVLt2su7h2C2XtRFNEVpv6Q9ds3DkHULn5BQWg5X1iewuqgQS91TLQBWEcZX8m5uuuiUU8zVmJtqPsfEG7yYg1RSBys48VJKz7VXq84DDkaZU1Q11BHLKF8Gn4V3pfVtFU6Z5hJqQDNzCcNzaY2oZwyvJXpcJCMTnZUbCHxb2sPanttgLgiUcomQZq23nk3CM3pUxZS7VQnnkQaySuQqZ848qCL3zwbBAsaNNyjEkPwuDMhF8Ew1U8mhhCKDVGkKLR5vtN9kWUHVZhNH65mzAf3LmmXdP4TSLJDUoTCuAAG93dvkuTw8XsUPAcwNphuGUHFxHaYnrr18FQwCrCTf9Ui3TaY3sabcToRVyKK2CH1Dc3tE5Geso5Us2Qjg7oAhwuTD5pBiCm1j6bWkzXgrgyMM4FfuH36P2WkFnViiTvkWMMg5aogxrDvSedUG9Uu6F4bmXQxz4pjq4yoX9wHbbrxKucjC9Zbjyt3CtZY4CBszZkqsVHyVfRFHvEgyZQEyoMiSTth3AbcrqRxmYkNXkFxYwSKuTeLwUTjdysJKkiW19godGPiDBDoQQTnZUFkKQTqf1eYXHptsjfSzYWzegxAwN3Rk239FXtmrDJutkQmp4N95PcWt1LiZMteM4wGxbceQnkYv2NstAhucXfVrVYN5GpY58ivcnPGvN6f9FkH3tbusr8kdCm8RGmCUJbCopycQvWVexVEN2zT",
+       "stackHeight": 2
+      },
+      {
+       "programIdIndex": 5,
+       "accounts": [
+        0,
+        2
+       ],
+       "data": "3Bxs4PckVVt51W8w",
+       "stackHeight": 3
+      },
+      {
+       "programIdIndex": 5,
+       "accounts": [
+        1
+       ],
+       "data": "SYXsBqL14VAeKEU4f3gSASboksAcWNiFQj9Uz3JeJHipZsi2",
+       "stackHeight": 3
+      },
+      {
+       "programIdIndex": 5,
+       "accounts": [
+        0,
+        4
+       ],
+       "data": "3Bxs4NN8M2Yn4TLb",
+       "stackHeight": 3
+      },
+      {
+       "programIdIndex": 8,
+       "accounts": [],
+       "data": "LTd63kET6bhzKzdFkeqmfbB9Q4TFUhbdrkwhCAfxsCcBC2UCoeryN6s1TK3LQNgf7iLbmSJUU1ZLexLQBAW75Qu48z9KukoauAbwoDPgwdk6x3SU7KR6o",
+       "stackHeight": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "version": 2,
+   "signature": "3g7SB3GmvWnQcLKRPd1FSmihW3LCgdAu5ubyrVMA6xyUN19VLV9385F2L2Sr5eJyhf3LoWmtSHFaZnRjCVTzpseY",
+   "slot": "474603692",
+   "err": null,
+   "accountKeys": [
+    "9LXjMjZ2LWch8fceUa4KDt2vCsdE9JAh52XebJFh5r7r",
+    "777pvSGe5LaBd9nCczvE2FXEauiwtfGJ5XRpjKyniGor",
+    "B2jzvP9AXmgZENoWgAmEZpQKSN3C8AMjN2McqA6xNo8h",
+    "CiNmas621VuyofiDSrEPfTXHKrdZuB6jMKECyNiMpLXE",
+    "7FEP8n99tQj7FS8znG6EG14dZt6wR3FaWJq5JobWtCpC",
+    "2AZMQW4757uw4mVrgzAgKztuhKxfk2DjdVhEXs8cdGyJ",
+    "11111111111111111111111111111111",
+    "E8bEh76PeW959PQTa27YkzZhhkPcgBJwegY6QW43zmz6",
+    "H1i7Fpy9LydKCLScP9YYwUfpnfa6Cxf7Z4Dzpfrc5U22",
+    "ring1GaLCuJnkUMVkX2JeZLTTX17wKsV4fZmPVzXANW"
+   ],
+   "instructions": [
+    {
+     "programIdIndex": 7,
+     "accounts": [
+      0,
+      0,
+      1,
+      9,
+      6,
+      1,
+      4,
+      8,
+      3,
+      5,
+      2
+     ],
+     "data": "FipNwJjmJ2XvgmMUnhANWvZS3z72GKhSiPH26LWw3qatziP9ip2mF5QXF6hFuUcA1sSXoYZupEdjuTViTkMbaxom31a78QYxfkwyky1BquBHELtG5vW1tv598S4GoMfCwGuHeWnWAiFGrh4uZq52oZckqomTeVnMpfb1eCW2YypscMXaPsBnLGVshWswj5WmQrPDWzVEnrMMAEBR1McqicUi1D2DXWRBVjUXeXevrniU9Yf1r4UsLt9bKW8xRWCKeYeKHVeXsvGEPtwZ9iwrpYCQwSvQVb5AwPtY9pDsAdFnV7p6mATsZySr41q5KkcdwV2Ckyr7dKK4mrkw6XEVnhAUQSHmas2xA1Ne7XxWctci9qHDH4HUPdP86ZTzbJPmD3a5fE68jRimGFftgircvExxk67aG4AeLSiBEbnLQQBNNyfb1BJ5hkrhVyke131cjHCLAv2hWgSeno3Bqw46fpW6T4gNnDS1o4bYGqU3Hhx5zvhE9Z3CY5tBtXqHSPcpQTDHgLPmguGZMGgVZiCMQ5rKjMLV1RgWgZWQrsDtG4wK2TWBTuaWp8JQwgqLEAsrhVAsNEEpz1arFuzMMRRFSernmqarBzMhAKdZGm1Xo7Zajqx5N47P7uA5WXj8k9r6g5j7XHjDZsu5isjk5HKwVCUfKYoywRpXdarZCBjzaBxYrVao3LmeVvcvGKTjyUyhEFbcFjJEPoQTvnqTxrvrJ8m8w2NGSNS9yNP7C8PBioEq1tMTSiwBTvHF3c4yNhgcd6SWCRtNmyuqibtCtJLRXzXPNyDP22Enefxonm1rHJJjJ7pQczxHagJRYToAWmfjvqFkLCA7TMucYVFGW9coStnH1bDMJMLSBFV7diFBFyKp2qer4FWVJHFQrZsKnEtTtuwv8vhck5CJEiJo8inSPnx6XKo4MVGRKGwkPCgGCGZ2brRpDywkJmP542BvmNodKtY8xA7LGN8vTF1QJPdSfjmeVW2AHhWKV492EwpZJSftQJt8fEoRQprpfFXJUayEgWnh64VQjL6MVt7BAW2gvJ4pEopufQmRpijnBgjXzkrejqa3tZkNMQQK1Tab9MEZQdG2Gc7Fn1D5oCkDCzdQfPv6BFn9DiXuBJUCJ12PAgfXjG8DhNBpHNDUXC6yXEdV5yLWDRHBvX27TJsHtVFSbuc1euypGUCUR9D84FrMYUKsn3tfWNwRNBrLXh4x34F1TCGTmPZtsEGXcCpuuCwRW8xdCPwy4REPC1yDu5Vo3ySxvaSYgHF1DZswWLfEqPg8w4t9yomgMRR6e2ceixhYqh27kmaq9dQM5YoYQQ2wnrZ4NMK7nVUVYbbThoCL4WPqpcw",
+     "stackHeight": 1
+    }
+   ],
+   "innerInstructions": [
+    {
+     "index": 0,
+     "instructions": [
+      {
+       "programIdIndex": 9,
+       "accounts": [
+        0,
+        1,
+        9,
+        6,
+        1,
+        4,
+        8,
+        3,
+        5
+       ],
+       "data": "2K6R3Qyh1hGK8vTm1geH7B6pxaLnjyazHecLD7XtTtvTcbwogkvWSLb3CZbNeWcogpeiqXwymbfEXBQcp2Tec82S7t3WxNWFtpVhEb9UMq5V6eVen6RCJHjKYDv71Gp8QT7rw1rHreBepH1CuVEyBKPe1Jwmtjygo76VLkW18yUCAFtaPNazP4dqCbNQfiemDpvkawNWacR4xD6qiXuU5aehz8Wa7DeMCi7r9UtKdEFVJRaXp9JS9DJfWEf8vbY7vXMgd3Dp52jVc7BUgtkNRZUjp5EMyMHzH14VasodX9LjX3nezhEYrTgK84L2eqKmqMwUZSVnyRDavRAM5qiiWa23EvJCG9C2FkEVDdnm4k71UbQpHvUfk6YUpsduhNWAmHGL86XJxikKPjJem3kexnWkFM497Yowm87c1YPTkHnXhbLPRB8wvdQWRvsa7N5WMUfLoBYKBbKdrGtEGn5AetzxbNNVi3gJGL5HbYDNzCXwrV2a9ivnBMKn5DpH41Ru9PWsq6awt1SkvL8tdKwfTCN384Vghi8yKASWxDV3ZC3VEXxLVcf1uUsv2fPBydpium7psuN6XrC62qz59MxLf6X4gkK4xA4s9rBBeaC7HJsCAwtELfV4crKLbRxijcSsb3ZbDGuB6zFYR8whQG7EeAM5SdC16s2egjuZPMQ9dLAnMQR35hFoFf6cV748btD5cvWKt44ucK2CU1AjcARYNn2FDEc6r4FJAspCFC4wT6WCCpcYevLuASvCSxRentm9ZnX5Lyu6nDKjFvAxcPQijuQAcxR3M3738dKnb1rdfTD3fLZYg3f3Z7emM7czhMK65xzaZxMCLzSYLS4yqeTUP9uTEFhju7MeCThSmFbja3qKkJyvYq7p6he1UDLwAiX1KcyFjFByUpSfQTsp8r2BSgUGcCFieJvNphmCPK23ronnmV66vStoNwFac1kKUXCUfe6ybBxyWVFtzmGyP94ir5921N1a59nuQPF4uLqrhXx86frtqua8TUddngnmRXViTKw3Peyhf54vFbWDJvnZontK9nDe19kgUUiSUqhjtmWHF9612j6nyvYLuRM3r8dmbpvTEyysF8JRy344oFyeT7FjdsNtuNLbL6VfdGbKYzUwpikZReXc71esHmmR1u7nE598CfMH71cu8Pe2M74j",
+       "stackHeight": 2
+      },
+      {
+       "programIdIndex": 6,
+       "accounts": [
+        0,
+        1
+       ],
+       "data": "3Bxs4PckVVt51W8w",
+       "stackHeight": 3
+      },
+      {
+       "programIdIndex": 6,
+       "accounts": [
+        4
+       ],
+       "data": "SYXsBqL14VAeKEU4f3gSASboksAcWNiFQj9Uz3JeJHipZsi2",
+       "stackHeight": 3
+      },
+      {
+       "programIdIndex": 6,
+       "accounts": [
+        3,
+        5
+       ],
+       "data": "3Bxs4NMRjdEwjxAj",
+       "stackHeight": 3
+      },
+      {
+       "programIdIndex": 9,
+       "accounts": [],
+       "data": "LTd63kET6bhzKzdFkeqmfbB9Q4TFUhbdrkwhCAfxsCcBC2UCoes3mQrFMKpVVpoqgWVi9TYjYSWm6eUtFSkQVU1eebcJzonAudC2wWtAsfwRTEosw7mw5",
+       "stackHeight": 3
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

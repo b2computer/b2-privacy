@@ -1,0 +1,11 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Generated Groth16 verifying key struct declarations (public curve points)"
+paths = ['''^programs/vault/.+/src/verifier/.+\.vk\.rs$''']
+regexes = ['''pub const VERIFYINGKEY: Groth16Verifyingkey''']
+
+[[allowlists]]
+description = "Deterministic SKAS cryptographic test vectors (public test data, never funded)"
+paths = ['''^packages/settlement-crypto/tests/vectors\.json$''']

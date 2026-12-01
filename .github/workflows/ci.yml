@@ -1,0 +1,166 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Build, test:quick, check-anon, gitleaks
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+        with:
+          version: 10.30.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
+        with:
+          toolchain: 1.98.1
+          components: clippy, rustfmt
+          targets: wasm32-unknown-unknown
+
+      - name: Install Agave Solana CLI (v3.1.10)
+        run: |
+          sh -c "$(curl -sSfL https://release.anza.xyz/v3.1.10/install)"
+          echo "$HOME/.local/share/solana/install/active_release/bin" >> "$GITHUB_PATH"
+
+      - name: Install wasm-bindgen CLI (0.2.130)
+        run: |
+          set -euo pipefail
+          WORK="$(mktemp -d)"
+          trap 'rm -rf "$WORK"' EXIT
+          ASSET="wasm-bindgen-0.2.130-x86_64-unknown-linux-musl.tar.gz"
+          curl -sSfL -o "${WORK}/${ASSET}" "https://github.com/wasm-bindgen/wasm-bindgen/releases/download/0.2.130/${ASSET}"
+          echo "9687f3bb551b9f66f37ed32a40d7913a00f7962db653054e56857bc306c3227f  ${WORK}/${ASSET}" | sha256sum -c -
+          tar -xzf "${WORK}/${ASSET}" -C "$WORK"
+          mkdir -p "$HOME/.cargo/bin"
+          install -m 755 "${WORK}/wasm-bindgen-0.2.130-x86_64-unknown-linux-musl/wasm-bindgen" "$HOME/.cargo/bin/wasm-bindgen"
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify Cargo patches
+        run: bash scripts/check-patches.sh
+
+      - name: Build vault circuits, SBF programs, and native prover
+        run: bash scripts/build-vault.sh
+
+      - name: Run pnpm test:quick
+        run: pnpm test:quick
+
+      - name: Run check-anon
+        run: node scripts/check-anon.ts --no-bundle
+
+      - name: Run gitleaks (v8.30.1)
+        run: |
+          set -euo pipefail
+          WORK="$(mktemp -d)"
+          trap 'rm -rf "$WORK"' EXIT
+          ASSET="gitleaks_8.30.1_linux_x64.tar.gz"
+          curl -sSfL -o "${WORK}/${ASSET}" "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/${ASSET}"
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  ${WORK}/${ASSET}" | sha256sum -c -
+          tar -xzf "${WORK}/${ASSET}" -C "$WORK" gitleaks
+          "${WORK}/gitleaks" git . --no-banner --redact=100 --config .gitleaks.toml
+
+      - name: Build mainnet SBF on Linux and print hash (informational)
+        run: |
+          set -euo pipefail
+          EXPECTED=$(grep -m1 'Expected SHA-256 (exact' docs/VERIFY.md | grep -oE '[0-9a-f]{64}')
+          OUT="$(mktemp -d)"
+          trap 'rm -rf "$OUT"' EXIT
+          cd programs/vault
+          unset RUSTFLAGS
+          cargo build-sbf --tools-version v1.54 --manifest-path program/Cargo.toml --sbf-out-dir "$OUT" -- --features bpf-entrypoint,mainnet
+          LINUX_HASH=$(sha256sum "${OUT}/vault_program.so" | awk '{print $1}')
+          echo "Mainnet expected (macOS arm64): $EXPECTED"
+          echo "Linux x86_64 built hash:        $LINUX_HASH"
+          if [ "$LINUX_HASH" != "$EXPECTED" ]; then
+            echo "::warning::Linux x86_64 SBF build hash ($LINUX_HASH) differs from macOS arm64 mainnet binary ($EXPECTED); see docs/VERIFY.md"
+          fi
+
+  verify-program:
+    name: Verify reproducible mainnet SBF hash (macOS arm64)
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
+        with:
+          toolchain: 1.98.1
+
+      - name: Install Agave Solana CLI (v3.1.10)
+        run: |
+          sh -c "$(curl -sSfL https://release.anza.xyz/v3.1.10/install)"
+          echo "$HOME/.local/share/solana/install/active_release/bin" >> "$GITHUB_PATH"
+
+      - name: Verify Cargo patches
+        run: bash scripts/check-patches.sh
+
+      - name: Rebuild mainnet vault program and compare against docs/VERIFY.md
+        run: |
+          set -euo pipefail
+          uname -sm
+          EXPECTED=$(grep -m1 'Expected SHA-256 (exact' docs/VERIFY.md | grep -oE '[0-9a-f]{64}')
+          if [ -z "$EXPECTED" ]; then
+            echo "Could not parse expected SHA-256 from docs/VERIFY.md" >&2
+            exit 1
+          fi
+          cd programs/vault
+          unset RUSTFLAGS
+          cargo build-sbf --tools-version v1.54 --manifest-path program/Cargo.toml -- --features bpf-entrypoint,mainnet
+          ACTUAL=$(shasum -a 256 target/deploy/vault_program.so | awk '{print $1}')
+          echo "Expected: $EXPECTED"
+          echo "Actual:   $ACTUAL"
+          if [ "$ACTUAL" != "$EXPECTED" ]; then
+            echo "Reproducible build hash mismatch against docs/VERIFY.md" >&2
+            exit 1
+          fi
+
+      - name: Compare built binary against mainnet on-chain ProgramData (non-blocking)
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          cd programs/vault
+          BUILT="target/deploy/vault_program.so"
+          BUILT_LEN=$(wc -c < "$BUILT" | tr -d ' ')
+          BUILT_HASH=$(shasum -a 256 "$BUILT" | awk '{print $1}')
+          if ! solana program dump --url https://api.mainnet-beta.solana.com \
+            E8bEh76PeW959PQTa27YkzZhhkPcgBJwegY6QW43zmz6 \
+            onchain_vault_program.so; then
+            echo "::warning::Could not dump on-chain program from public mainnet RPC"
+            exit 1
+          fi
+          ONCHAIN_HASH=$(head -c "$BUILT_LEN" onchain_vault_program.so | shasum -a 256 | awk '{print $1}')
+          TAIL_NONZERO=$(tail -c +"$((BUILT_LEN + 1))" onchain_vault_program.so | tr -d '\0' | wc -c | tr -d ' ')
+          echo "Built:   $BUILT_HASH ($BUILT_LEN bytes)"
+          echo "Onchain: $ONCHAIN_HASH (non-zero tail bytes: $TAIL_NONZERO)"
+          if [ "$ONCHAIN_HASH" != "$BUILT_HASH" ] || [ "$TAIL_NONZERO" != "0" ]; then
+            echo "::warning::On-chain program hash or tail padding differs from built binary"
+            exit 1
+          fi

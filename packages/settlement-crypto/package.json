@@ -1,0 +1,22 @@
+{
+  "name": "b2-settlement-crypto",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Off-chain cryptography for SKAS (split-key atomic settlement): key shares, the cross-group DLEQ proof, split-key Solana addresses, scalar signing, reveals and lock notes.",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "dependencies": {
+    "@heliuslabs/spr": "0.9.0-alpha",
+    "@noble/curves": "^2.4.0",
+    "@noble/hashes": "^2.2.0",
+    "@solana/kit": "8.3.0"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

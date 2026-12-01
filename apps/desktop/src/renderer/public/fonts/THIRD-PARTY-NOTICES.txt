@@ -1,0 +1,2 @@
+Geist (Geist-Variable.woff2) and Geist Mono (GeistMono-Variable.woff2) by Vercel and basement.studio, SIL Open Font License 1.1 (see Geist-OFL.txt in this directory).
+Terminal Grotesque (terminal-grotesque.otf) by Raphaël Bastide (Velvetyne Type Foundry), SIL Open Font License 1.1, Reserved Font Name 'Terminal Grotesque' (see TerminalGrotesque-OFL.txt in this directory).

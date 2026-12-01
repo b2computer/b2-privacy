@@ -1,0 +1,25 @@
+{
+  "genesisHash": "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d",
+  "vaultProgramId": "E8bEh76PeW959PQTa27YkzZhhkPcgBJwegY6QW43zmz6",
+  "vaultState": "B2jzvP9AXmgZENoWgAmEZpQKSN3C8AMjN2McqA6xNo8h",
+  "snapshotFile": ".cache/mainnet/B2-web-snapshot-475752049.bin.gz",
+  "snapshotSha256": "e851be63c6f3841dd0e4ccc3bf2a9079a054e3580f28bc0e34527368570204ad",
+  "vaultKeys": ".cache/mainnet/zk/vault-program-v2",
+  "vaultUniversal": true,
+  "snapshotV2": {
+    "dir": ".cache/mainnet/B2-web-snapshot-v2-475752049",
+    "core": "85d2aacf3473ac8525c5b737774e6be21b801922ac13e92dc4293042a573bd5f",
+    "parts": [
+      "404969f80da23f5b9f9015b3747a262c1eeec9f0156660ff902f5e7db6eff0ec",
+      "69e48e891893f2e586f81e82995a9d642fbaea8d4f1d0fd413eb419bcfa49537",
+      "3b22e5d298a5206da2ac14f1f056b98713a3449896c31db0bc34e36c32e7f516",
+      "c1653ce56874697fc2ece3e5a7b08c9cd5de4b465a51b35d9a3f8de3e689e421",
+      "1ec062e6514709b5913911917570076115d8cdade9338794393e1d1603d68461",
+      "6457e9c4b8b9f58b6eca68ee02d35373d2d7b878deba99d41cd4bf6799bfd079",
+      "d4253184a33596bb56fbdbe2323ed81c93736dc5e3888aa54cc3f6230a1f2480",
+      "35cf56ba426ac03a9b8a79430bbe7719d3a9ea2f17f98a74152596109be2b847",
+      "e68a8024a6a8aad108eeaedc1579f1adc622bfee65e94627ceaebbf34f1865e4",
+      "a48e1362d9e6d7393167afc2700a7eced7622ffb4405acbd00618911cd74a263"
+    ]
+  }
+}

@@ -1,0 +1,130 @@
+# Modified from zolana sdk-tests/timelock-escrow/program/Cargo.toml at
+# cli-v0.10.0 (Apache-2.0): renamed, no wasm feature, no monorepo tests, keys
+# selected by feature.
+
+[package]
+name = "vault-program"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+name = "vault_program"
+crate-type = ["cdylib", "lib"]
+
+[target.'cfg(all(not(xark), not(xark_client)))'.dependencies]
+spr-keypair = { workspace = true, optional = true }
+spr-transaction = { workspace = true, optional = true }
+# One-time viewing keys (src/onetime.rs), host only.
+aes = { version = "0.8", optional = true }
+ctr = { version = "0.9", optional = true }
+curve25519-dalek = { version = "4.1", optional = true }
+hkdf = { version = "0.12", optional = true }
+rand = { version = "0.8", optional = true }
+sha2 = { version = "0.10", optional = true }
+
+[features]
+# The verifying keys load by feature, and neither is on by default: a build
+# with neither fails to compile.
+#   test-keys      `zolana zk compile --test` keys, whose setup randomness is a
+#                  fixed public seed: insecure, localnet and tests only.
+#   ceremony-keys  keys from a trusted setup ceremony; none exist yet, so this
+#                  fails to compile (docs/PRODUCTION_GATES.md).
+#   mainnet        the mainnet program after the S5c upgrade: the mainnet
+#                  program ID and the beta's state account and caps, with
+#                  vault_universal, the config account and the single-party
+#                  keys of docs/mainnet-rollout.md (src/verifier/mainnet/);
+#                  fails to compile together with test-keys.
+#   mainnet-beta   the capped mainnet beta as deployed: the single-party keys of
+#                  docs/SETUP.md, the mainnet program ID, SOL only, and the
+#                  deposit caps on chain (1 SOL per deposit, 25 SOL in total).
+# Two parts of those, never selected on their own:
+#   mainnet-id     the mainnet program ID, its vault PDA, and the state account
+#                  with the deposit caps.
+#   beta-circuits  transfer1/transfer2 and no config account (the beta's layout).
+default = []
+test-keys = ["insecure-test-setup"]
+ceremony-keys = []
+mainnet = ["single-party-setup", "mainnet-id"]
+mainnet-beta = ["single-party-setup", "mainnet-id", "beta-circuits"]
+mainnet-id = []
+beta-circuits = []
+# Required by the single-party verifying keys of docs/SETUP.md.
+single-party-setup = []
+# Required by the generated verifying keys of `zolana zk compile --test`.
+insecure-test-setup = []
+bpf-entrypoint = []
+no-entrypoint = []
+cpi = ["no-entrypoint"]
+profile-program = ["light-program-profiler/profile-program"]
+circuits = [
+    "dep:aes",
+    "dep:ctr",
+    "dep:curve25519-dalek",
+    "dep:hkdf",
+    "dep:rand",
+    "dep:sha2",
+    "dep:borsh",
+    "dep:xark",
+    "dep:solana-instruction",
+    "dep:spr-keypair",
+    "dep:spr-transaction",
+    "spr-program/client",
+]
+build-circuits = ["spr-program/build"]
+# Test-only one-time-key access for the localnet tests; never in a program build.
+test-raw = ["circuits"]
+
+[dependencies]
+xark = { workspace = true, optional = true }
+borsh = { workspace = true, optional = true }
+light-program-profiler = { workspace = true }
+pinocchio = { workspace = true, features = ["cpi", "sha2", "account-resize"] }
+solana-instruction = { workspace = true, optional = true }
+solana-program-error = { workspace = true }
+thiserror = { workspace = true }
+wincode = { workspace = true }
+spr-account-checks = { workspace = true }
+spr-hasher = { workspace = true }
+spr-interface = { workspace = true }
+spr-program = { workspace = true, features = ["cpi", "compression", "verifier"] }
+
+[dev-dependencies]
+solana-address = { workspace = true }
+solana-pubkey = { workspace = true }
+solana-signature = { workspace = true }
+
+[[test]]
+name = "circuits"
+required-features = ["circuits", "test-keys"]
+
+[[test]]
+name = "babyjub"
+required-features = ["circuits", "test-keys"]
+
+[[test]]
+name = "locks"
+required-features = ["circuits", "test-keys"]
+
+[[test]]
+name = "constants"
+required-features = ["circuits", "test-keys"]
+
+[[test]]
+name = "fuzz"
+required-features = ["test-keys"]
+
+[[test]]
+name = "mainnet_beta"
+required-features = ["circuits", "mainnet-beta"]
+
+[lints.clippy]
+disallowed_types = "allow"
+
+[lints.rust.unexpected_cfgs]
+level = "allow"
+check-cfg = [
+    'cfg(target_os, values("solana"))',
+    'cfg(feature, values("frozen-abi", "no-entrypoint", "wasm"))',
+]

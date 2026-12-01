@@ -1,0 +1,57 @@
+/* The design tokens: every colour, type size, radius and spacing the renderer uses. */
+
+:root {
+  --bg: #000000;
+  --surface: #0d0d0d;
+  --raised: #1c1c1c;
+  --line: rgba(255,255,255,0.08);
+  --line2: rgba(255,255,255,0.14);
+  --fg: #ffffff;
+  --fg2: rgba(255,255,255,0.78);
+  --muted: #8a8a8a;
+  --acc: #ff3700;
+  --accSoft: rgba(255,55,0,0.14);
+  --accText: #ff7a4d;
+
+  --fill: rgba(255, 255, 255, 0.03);
+  --info: rgba(255, 255, 255, 0.02);
+  --accLine: rgba(255, 55, 0, 0.35);
+  --accFill: rgba(255, 55, 0, 0.06);
+  --ring: rgba(255, 55, 0, 0.2);
+  --header-bg: rgba(0, 0, 0, 0.75);
+
+  --font: "Geist", system-ui, sans-serif;
+  --mono: "Geist Mono", ui-monospace, Menlo, monospace;
+  --display: "Terminal Grotesque", "Geist", sans-serif;
+  --body: 15px;
+  --body-line: 1.5;
+  --body-tracking: -0.01em;
+  --display-tracking: -0.02em;
+  --small: 13px;
+  --page-title: 52px;
+  --balance: 128px;
+  --balance-narrow: 84px;
+  --section-title: 40px;
+  --figure: 34px;
+  --done-title: 44px;
+  --unlock-title: 56px;
+  --card-title: 18px;
+  --regular: 400;
+  --medium: 500;
+  --strong: 600;
+
+  --radius-pill: 100px;
+  --radius: 8px;
+  --header: 64px;
+  --control: 42px;
+  --submit: 50px;
+  --field: 48px;
+  --chip-height: 26px;
+
+  --frame: 1120px;
+  --side: 28px;
+  --side-narrow: 16px;
+  --bottom: 80px;
+  --card-pad: 26px;
+  --gap: 20px;
+}

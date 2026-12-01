@@ -1,0 +1,20 @@
+--- upstream/src/lib.rs
++++ patched/src/lib.rs
+@@ -49,7 +49,7 @@
+     pub fn new(height: usize, canopy_depth: usize) -> Self {
+         Self {
+             height,
+-            capacity: 1 << height,
++            capacity: 1usize.checked_shl(height as u32).unwrap_or(usize::MAX),
+             canopy_depth,
+             layers: vec![Vec::new(); height],
+             roots: vec![H::zero_bytes()[height]],
+@@ -70,7 +70,7 @@
+     ) -> Self {
+         Self {
+             height,
+-            capacity: 1 << height,
++            capacity: 1usize.checked_shl(height as u32).unwrap_or(usize::MAX),
+             canopy_depth,
+             layers: vec![Vec::new(); height],
+             roots: vec![H::zero_bytes()[height]],

@@ -1,0 +1,48 @@
+{
+  "name": "b2",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "Single-use private payment requests on Solana Privacy Rings (localnet prototype).",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test:unit": "vitest run tests/unit",
+    "test:quick": "bash scripts/test-quick.sh",
+    "mm:status": "node --experimental-transform-types --no-warnings --import ./scripts/resolve-ts.mjs scripts/mm-status.ts",
+    "build:vault": "bash scripts/build-vault.sh",
+    "desktop:package": "pnpm --filter b2-desktop package",
+    "demo": "node --experimental-transform-types --no-warnings --import ./scripts/resolve-ts.mjs apps/desktop/scripts/demo.ts",
+    "demo:send": "node --experimental-transform-types --no-warnings --import ./scripts/resolve-ts.mjs scripts/demo-send.ts",
+    "mirror": "node --import ./scripts/resolve-ts.mjs scripts/mirror.ts",
+    "test:local": "bash scripts/localnet.sh install && bash scripts/check-patches.sh && bash scripts/build-vault.sh && bash scripts/build-web.sh && pnpm --filter b2-desktop build && bash scripts/localnet.sh run -- pnpm exec vitest run && bash scripts/check-rename.sh && node scripts/check-anon.ts",
+    "check:anon": "node scripts/check-anon.ts",
+    "build:web": "node apps/web/scripts/build.ts",
+    "snapshot:web": "node --import ./scripts/resolve-ts.mjs scripts/snapshot-web.ts",
+    "test:web": "bash scripts/localnet.sh run -- pnpm exec vitest run --config apps/web/vitest.config.ts",
+    "relay:test": "bash scripts/localnet.sh run -- pnpm --filter b2-relay test",
+    "relay:deploy": "node apps/relay/scripts/deploy.ts",
+    "relay:set-program": "node apps/relay/scripts/set-program.ts"
+  },
+  "dependencies": {
+    "b2-core": "workspace:*",
+    "b2-mm": "workspace:*",
+    "b2-settlement-client": "workspace:*",
+    "b2-settlement-crypto": "workspace:*"
+  },
+  "devDependencies": {
+    "@heliuslabs/spr": "0.9.0-alpha",
+    "@solana/kit": "8.3.0",
+    "@types/node": "^24.0.0",
+    "buffer": "6.0.3",
+    "cborg": "6.2.1",
+    "playwright": "1.65.1",
+    "typescript": "7.0.2",
+    "vite": "8.3.8",
+    "vitest": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@10.30.0"
+}

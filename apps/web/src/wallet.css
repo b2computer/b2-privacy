@@ -1,0 +1,567 @@
+/* The web wallet's entry, import, backup and sign-out: the Send privately form's tokens and components. */
+
+.connect-link {
+  align-self: center;
+  padding: 4px 6px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: var(--small);
+  text-underline-offset: 4px;
+  transition: color 160ms ease-out;
+}
+
+.connect-link:hover {
+  color: var(--fg2);
+  text-decoration: underline;
+}
+
+.connect-link:disabled {
+  cursor: progress;
+  text-decoration: none;
+}
+
+.connect-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 12px;
+}
+
+.connect-list[hidden] {
+  display: none;
+}
+
+/* Import: one field, Paste inside it, the check under it. */
+
+.secret-input {
+  position: relative;
+}
+
+.secret-input .field {
+  padding-right: 74px;
+  resize: none;
+}
+
+.secret-input[data-invalid="true"] .field,
+.secret-input[data-invalid="true"] .field:focus {
+  border-color: var(--acc);
+}
+
+.secret-input .paste {
+  position: absolute;
+  top: 8px;
+  right: 6px;
+  height: 34px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: calc(var(--radius) - 2px);
+  background: none;
+  color: var(--fg2);
+  font-size: var(--small);
+  font-weight: var(--medium);
+  transition: color 160ms ease-out, background-color 160ms ease-out;
+}
+
+.secret-input .paste:hover {
+  background: var(--raised);
+  color: var(--fg);
+}
+
+.inline-message {
+  min-height: 18px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 18px;
+}
+
+.inline-message[data-state="invalid"] {
+  color: var(--acc);
+}
+
+.inline-message[data-state="valid"] {
+  color: var(--fg2);
+}
+
+/* Home's one backup line. */
+
+.backup-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-bottom: var(--gap);
+  padding: 12px 16px;
+  border: 1px solid var(--accLine);
+  border-radius: var(--radius);
+  background: var(--accFill);
+  color: var(--fg);
+  font-size: var(--small);
+  text-align: left;
+  transition: background-color 160ms ease-out;
+}
+
+.backup-banner[hidden] {
+  display: none;
+}
+
+.backup-banner:hover {
+  background: var(--accSoft);
+}
+
+.backup-banner span {
+  flex: 1;
+}
+
+.backup-banner .i {
+  flex: none;
+  color: var(--accText);
+}
+
+/* Sheets: the backup and sign-out dialogs. */
+
+.sheet {
+  width: min(460px, calc(100vw - 2 * var(--side-narrow)));
+  padding: var(--card-pad);
+  border: 1px solid var(--line2);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--fg);
+}
+
+.sheet[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.sheet::backdrop {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sheet-title {
+  margin: 0;
+  font-size: var(--card-title);
+  font-weight: var(--medium);
+}
+
+.sheet .muted {
+  margin: 0;
+}
+
+.sheet .inline-message:empty,
+[data-secrets] .inline-message:empty {
+  display: none;
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--fill);
+}
+
+.tab {
+  flex: 1;
+  height: 34px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--muted);
+  font-size: var(--small);
+  font-weight: var(--medium);
+  transition: color 160ms ease-out, background-color 160ms ease-out;
+}
+
+.tab[aria-selected="true"] {
+  background: var(--raised);
+  color: var(--fg);
+}
+
+.secret {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.secret[hidden] {
+  display: none;
+}
+
+.secret-box {
+  position: relative;
+}
+
+.secret-value {
+  min-height: 96px;
+  margin: 0;
+  padding: 14px;
+  border: 1px solid var(--line2);
+  border-radius: var(--radius);
+  background: var(--fill);
+  font-size: var(--small);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.secret-value[data-revealed="false"] {
+  filter: blur(6px);
+  user-select: none;
+}
+
+.reveal {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  border-radius: var(--radius);
+  background: rgba(0, 0, 0, 0.35);
+  color: var(--fg);
+  font-size: var(--small);
+  font-weight: var(--medium);
+}
+
+.reveal:hover {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.reveal[hidden] {
+  display: none;
+}
+
+.tick,
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--small);
+  color: var(--fg2);
+  cursor: pointer;
+}
+
+.tick input,
+.toggle input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--acc);
+}
+
+.toggles {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.toggles[hidden],
+.settings-wallet[hidden] {
+  display: none;
+}
+
+.settings-wallet {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.btn.secondary.sign-out {
+  color: var(--accText);
+}
+
+/* Home while the first sync runs: the balances it last knew, a spinner and "Updating…". */
+
+.updating {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--chip-height);
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.updating[hidden],
+.updating-note[hidden] {
+  display: none;
+}
+
+.spinner {
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid var(--line2);
+  border-top-color: var(--acc);
+  border-radius: 50%;
+  animation: b2-spin 0.9s linear infinite;
+}
+
+@keyframes b2-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}
+
+.updating-note {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: var(--small);
+  text-align: center;
+}
+
+/* Home: the Solana address, the total, then the Private and Public rows. */
+
+.solana-line {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.balance-rows {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 520px);
+  border-top: 1px solid var(--line);
+}
+
+.balance-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.balance-row .row-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--fg2);
+}
+
+.balance-row .big-balances,
+.balance-row .others {
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.balance-row .big .num,
+.balance-row .other .num {
+  font-size: 24px;
+}
+
+.balance-row .big .sym,
+.balance-row .other .sym {
+  font-size: 14px;
+}
+
+.balance-row .rows {
+  flex: 1;
+  align-items: flex-end;
+}
+
+.balance-row .row {
+  flex-direction: row-reverse;
+  gap: 8px;
+  padding: 0;
+}
+
+.balance-row [data-testid="home-shield-public"],
+.balance-row .reserve-note {
+  flex-basis: 100%;
+}
+
+.onboarding-sub {
+  margin-top: -6px;
+  text-align: center;
+}
+
+.solana-detected {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.solana-detected .pills {
+  justify-content: flex-start;
+}
+
+.chain-link {
+  display: block;
+  margin: 8px auto 0;
+}
+
+.sheet .chain-rows {
+  margin: 0;
+}
+
+/* Receive: one card per kind of sender. */
+
+.receive-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.receive-cards .card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.receive-cards .address-box {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 899px) {
+  .receive-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 899px) {
+  .links {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 44px;
+  }
+}
+
+/* No animation runs while the tab is hidden, and none at all under reduced motion. */
+
+.doc-hidden *,
+.doc-hidden *::before,
+.doc-hidden *::after {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Add funds: private deposits. */
+
+.deposit-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(100%, 520px);
+  padding: 12px 16px;
+  border: 1px solid var(--line2);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.deposit-card [data-deposit-card-text] {
+  flex: 1;
+  color: var(--fg2);
+}
+
+.add-panel,
+.add-form,
+.add-pay,
+.add-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.add-panel [hidden] {
+  display: none;
+}
+
+.with-suffix {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.with-suffix .field {
+  flex: 1;
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  color: var(--muted);
+}
+
+.steps li[data-state="active"] {
+  color: var(--fg);
+}
+
+.steps li[data-state="done"] {
+  color: var(--fg2);
+}
+
+.steps li[data-state="done"]::before {
+  content: "✓ ";
+}
+
+.mm-disclosure {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 520px;
+  margin-top: 12px;
+  line-height: 1.5;
+}
+
+.mm-disclosure p {
+  margin: 0;
+}
+
+.sp-b2-note {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sp-b2-note p {
+  margin: 0;
+}

@@ -1,0 +1,13 @@
+{
+  "name": "b2-feed",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "B2 delta feed: a Cloudflare Worker that writes every pool transaction after the web wallet's snapshot to R2, in chunks a browser checks by sha256.",
+  "scripts": {
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.168.0"
+  }
+}

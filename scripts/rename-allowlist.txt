@@ -1,0 +1,25 @@
+# Occurrences of the old names that scripts/check-rename.sh allows.
+# Format: path | text on the line | reason
+
+scripts/check-rename.sh | "Who" as a name, the old package | the checker's header names what it searches for
+scripts/check-rename.sh | earlier "50x" names | the checker's header names what it searches for
+scripts/check-rename.sh | # "Who" and "50x" take a left boundary | the checker explains its own patterns
+scripts/check-rename.sh | cannot match by chance; "Who" must not run | the checker explains its own patterns
+scripts/check-rename.sh | PATTERN=' | the search pattern itself
+tests/unit/rename.test.ts | "planted/ | fixture: one planted line per old-name pattern the check must catch
+tests/unit/rename.test.ts | "programs/vault/base/src/lib.rs": | fixture: an old name under base/, which the check never scans
+tests/unit/rename.test.ts | "apps/site/index.html": | fixture: an old name under apps/site/, which the check never scans
+tests/unit/rename.test.ts | who_notes.md | fixture: an old name in a file path, which the check must catch
+tests/helpers/old-names.ts | export const OLD_REQUEST_PREFIXES | fixture: the old request prefixes a B2 wallet must reject
+tests/localnet/milestone1.test.ts | { who: "erin" | English: the property says which actor registers
+tests/localnet/milestone1.test.ts | { who: "frank" | English: the property says which actor registers
+tests/helpers/labels.ts | export const BRAND_NAMES | the names milestone 4 test 5 forbids in circuit constants and derivation labels
+tests/localnet/milestone4.test.ts | contains `b2`, `who` or `50x` | milestone 4 test 5's expectation names the forbidden names
+tests/localnet/milestone4.test.ts | none contains b2, who or 50x | milestone 4 test 5's result names the forbidden names
+apps/desktop/src/renderer/index.html | Who owns which balance inside the pool. | English: the pronoun starting a sentence (H1 How it works)
+apps/desktop/src/renderer/index.html | Who learns what | English: the pronoun starting a heading (H1 How it works)
+apps/desktop/src/renderer/index.html | <th>Who</th> | English: the table column header (H1 How it works)
+apps/web/tests/h1.test.ts | "Who learns what", | English: the pronoun starting a heading (H1 How it works)
+apps/desktop/src/renderer/index.html | Who you paid and who paid you | English: the pronoun starting a sentence (the app's design text)
+apps/desktop/src/renderer/index.html | Who received it | English: the pronoun starting a sentence (the app's design text)
+apps/desktop/src/renderer/index.html | Who puts it on chain | English: the pronoun starting a sentence (the app's design text)

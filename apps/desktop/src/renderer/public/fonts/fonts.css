@@ -1,0 +1,26 @@
+/* The app's fonts, bundled beside their SIL Open Font License texts. */
+
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: block;
+  src: url("./Geist-Variable.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: block;
+  src: url("./GeistMono-Variable.woff2") format("woff2");
+}
+
+/* Terminal Grotesque by Raphaël Bastide (Velvetyne), the original file: Reserved Font Name. */
+@font-face {
+  font-family: "Terminal Grotesque";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("./terminal-grotesque.otf") format("opentype");
+}

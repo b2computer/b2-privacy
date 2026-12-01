@@ -1,0 +1,20 @@
+{
+  "name": "b2-relay",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "B2 fee relay: a Cloudflare Worker that pays the fee of vault transactions.",
+  "scripts": {
+    "test": "vitest run --config vitest.config.ts",
+    "test:unit": "vitest run --config vitest.unit.config.ts",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "@solana/kit": "8.3.0"
+  },
+  "devDependencies": {
+    "b2-core": "workspace:*",
+    "vitest": "^5.0.0",
+    "wrangler": "4.168.0"
+  }
+}
