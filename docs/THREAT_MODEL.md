@@ -185,8 +185,8 @@ everything and is forbidden.
 ## Trust assumptions
 
 1. The Groth16 setup of each circuit (vault program and privacy pool) was not
-   subverted. Open for the vault program: no ceremony has run.
-2. The privacy pool, its circuits and the vault program are correct. An independent audit is pending (`docs/AUDIT_SCOPE.md`).
+   subverted. The vault program's keys come from a single-party setup (`docs/SETUP.md`).
+2. The privacy pool, its circuits and the vault program are correct. An independent audit is on the roadmap; its scope is `docs/AUDIT_SCOPE.md`.
 3. The vault program's upgrade authority does not act against users.
 4. The user's machine is not compromised: it holds the mnemonic and runs both provers.
 5. Randomness for blindings, seeds and the mnemonic is good.
@@ -203,10 +203,10 @@ and sent with preflight off _(tested)_: the instruction tag, the
 vault bump, expiry, transaction viewing key, salt, an added public withdrawal,
 data hash, ring data hash, each output's commitment, owner tag, last ciphertext
 byte and viewing-key prefix, an added message, the private transaction hash, the
-circuit id, the input nullifier, its tree index, and both root indices. Every
-one failed on chain; none landed. With one-time keys, changing a
+circuit id, the input nullifier, its tree index, and both root indices. The
+chain refused every one; none landed. With one-time keys, changing a
 payment's R, changing its clear viewing-key field, or swapping the R values of
-its two outputs all fail on chain _(tested)_. The vault program refuses a changed tag or
+its two outputs are all refused on chain _(tested)_. The vault program refuses a changed tag or
 private transaction hash (its proof no longer verifies), a changed bump, and any
 public leg. The privacy pool refuses everything in the external data (its hash
 is bound into the pool's proof), a changed nullifier, circuit id or UTXO root
@@ -400,7 +400,7 @@ transaction again once and then fails with `MIRROR_MISMATCH` without sending
 anything _(tested: a changed cache entry is repaired and the spend lands; an
 RPC proxy that alters one transaction ends in `MIRROR_MISMATCH` with 0
 submissions)_. An RPC that lies about the transactions and the account
-consistently can, at most, make the proof fail on chain, because the program
+consistently can, at most, make the chain reject the proof, because the program
 checks the roots against its own account. So a malicious RPC or indexer can
 deny service but cannot make the wallet spend a wrong coin.
 

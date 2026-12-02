@@ -1,6 +1,6 @@
 # Privacy properties and threat models
 
-This document describes what B2 hides, what leaks under two explicit observer models, the design properties that let public-to-public moves be linked, and a blind evaluation protocol anyone can run.
+This document describes what B2 hides, what leaks under two explicit observer models, the design properties that let public-to-public moves be linked, what mainnet measurements found, how volume affects public payouts, and a blind evaluation protocol anyone can run.
 
 ## 1. Observer models
 
@@ -35,7 +35,7 @@ This document describes what B2 hides, what leaks under two explicit observer mo
 - **Leaks (Model A, outside the pool)**:
   - Entry side: public funding address, exact amount $a$, $J$, timestamp, and sweep to `MM1`'s collection address.
   - Exit side: `MM2`'s hot wallet funding $J'$, $J'$ sweeping $p_{\mathrm{out}}$ to the destination public Solana address, payout timestamps, and part count (1–2 parts in `fast`, 2–4 in `standard`, 3–4 in `maximum`; `packages/settlement-client/src/plan.ts`).
-  - **Amount and timing correlation**: On a quiet pool, matching $a$ against $\sum p_{\mathrm{out}, i}$ (minus deterministic spread and 25 bps protocol fee) and matching timestamps links the entry to the exit (see Section 3b and Section 4).
+  - **Amount and timing correlation**: On a quiet pool, matching $a$ against $\sum p_{\mathrm{out}, i}$ (minus deterministic spread and 25 bps protocol fee) and matching timestamps links the entry to the exit (see Sections 3 to 5).
 - **Leaks (Model B — launch operator runs both `MM1` and `MM2`)**:
   - `MM1` sees the entry session ($a$, $J$, funder, IP hash, time).
   - `MM2` sees each exit part session ($v_i$, $J'_i$, destination via `POST /broadcast`, IP hash, time).
@@ -55,7 +55,19 @@ Inside the pool, an in-pool payment shows no sender, recipient or amount on chai
 
 ---
 
-## 4. Quiet-day limits
+## 4. Mainnet measurements
+
+- **Payments inside B2**: An independent analysis of in-pool payments on mainnet, given only public chain data, could not identify the sender, the recipient or the amount of any payment.
+- **Payments to a public wallet, made in one sitting on a quiet day**: The amount and the timing of the entry deposit and the exit payouts can be matched, which links the funding wallet to the destination wallet. What reduces this:
+  - **Waiting** between adding funds and sending, so other moves open and close in between.
+  - **Different amounts**, so no single entry deposit equals the sum of one destination's payouts.
+  - **Partial payouts**, sending part of a balance at a time instead of the full amount added.
+  - **Standard or Maximum delivery**, which spread the exit parts over 20–90 minutes or 1–3 days (`packages/settlement-client/src/plan.ts`).
+  - **Paying a `b2:` address**, which keeps the payment inside the pool, where sender, recipient and amount stay hidden (Section 2.1).
+
+---
+
+## 5. How volume affects public payouts
 
 When both the source and the destination are public Solana accounts, cryptography inside the pool cannot hide information that appears on the public Solana ledger outside the pool. On a low-volume day (few concurrent users entering and exiting with overlapping amounts):
 
@@ -66,7 +78,7 @@ When both the source and the destination are public Solana accounts, cryptograph
 
 ---
 
-## 5. Blind test protocol
+## 6. Blind test protocol
 
 Anyone can audit B2's privacy empirically against a Model A analyst using the three blind experiments below. All test wallets must be funded independently (no shared test funder), and the analyst receives only public chain data and the experiment's public inputs.
 
@@ -86,4 +98,4 @@ Anyone can audit B2's privacy empirically against a Model A analyst using the th
 - **Rejection threshold**: Reject indistinguishability if the analyst achieves one-sided exact binomial $p$-value $< 0.01$ against $p_0 = 0.50$ over the $2M$ trials.
 
 ### Sample-size warning
-**A small number of trials cannot support a strong privacy claim.** For example, with $N = 10$ pair-confirmation trials ($2N = 20$), an analyst could have a true linking advantage of 65% and still fail to cross the $\alpha = 0.01$ threshold more than half the time. Passing a small test only rules out trivial, deterministic linkage; statistical confidence against partial timing or traffic-analysis leakage requires $N \ge 100$ independent trials under realistic concurrent volume.
+**A small number of trials cannot support a strong privacy claim.** For example, with $N = 10$ pair-confirmation trials ($2N = 20$), an analyst could have a true linking advantage of 65% and still stay below the $\alpha = 0.01$ threshold more than half the time. A small test that shows no linkage only rules out trivial, deterministic linkage; statistical confidence against partial timing or traffic-analysis leakage requires $N \ge 100$ independent trials under realistic concurrent volume.

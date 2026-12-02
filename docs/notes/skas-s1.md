@@ -99,7 +99,7 @@ Two 4-input hashes and one 8-input hash; `spr-circuit` and
 **Resolution 6.2: SPR's nullifier.** `DOMAIN_LOCK_NF` and its formula are
 dropped. A lock note is spent like every other note: the pool publishes its
 SPR nullifier `Poseidon(utxo_hash, blinding, 0)`, the same on every path, and
-the pool's double-spend check makes a second spend of it fail (T5). Each
+the pool's double-spend check rejects a second spend of it (T5). Each
 party holding the note's opening (its hash and blinding) computes that
 nullifier off chain and detects the spend by watching for it.
 

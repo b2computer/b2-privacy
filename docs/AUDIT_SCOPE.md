@@ -8,7 +8,7 @@ The on-chain Solana Pinocchio program (`programs/vault/program/`, mainnet ID `E8
 Every private transfer and SKAS lock spend (`TRANSFER`, `CLAIM`, `LATE CLAIM`, `REFUND`) runs through one universal circuit (`vault_universal`) with identical on-chain shape (`transfer_confidential_2_2`, 10 accounts, 1,083-byte instruction data).
 For swaps between public SOL and private vault notes, SKAS (split-key atomic settlement) combines a user share $u$ and a market maker share $m$ into a standard Ed25519 Solana address $J = U + M$ while committing the same discrete logarithms to BabyJubjub points via 60 KB cross-group DLEQ proofs (`packages/settlement-crypto/src/dleq.ts`).
 Spending a lock note in `vault_universal` forces the spender to publish an encrypted BabyJubjub reveal $(R, c)$ of their share as public instruction data, which the counterparty decrypts to compute $x = (u + m) \bmod L$ and sweep $J$ (or $J'$).
-The protocol is live on Solana mainnet-beta (adjustable on-chain limits, currently 25 SOL per shield and 500 SOL total), uses single-party Groth16 proving keys, and currently operates both market makers (`MM1` and `MM2`) under one operator. No independent audit has been completed yet.
+The protocol is live on Solana mainnet-beta (adjustable on-chain limits, currently 25 SOL per shield and 500 SOL total), uses single-party Groth16 proving keys, and currently operates both market makers (`MM1` and `MM2`) under one operator. An independent audit is on the roadmap (`ROADMAP.md`); this document defines its scope.
 
 ---
 
@@ -76,7 +76,7 @@ wc -l apps/mm/src/*.ts apps/relay/src/*.ts
 | Invariant | Exact enforcement | Enforcing file(s) |
 | --- | --- | --- |
 | **No value is created or destroyed by any instruction** | Every vault circuit moves all spent input amounts into `change` (`transfer_all`), transfers exact `payment_amount` / `payout_amount` / `fee_amount` out of `change`, constrains `change.amount() == change_amount` in the same `asset`, and binds inputs, outputs, and any public leg to SPR's `ConfidentialTransaction::check()`. | `programs/vault/program/src/circuits/{universal,deposit,shield,release,unshield}.rs` |
-| **A note cannot be spent twice** | Every spent input UTXO is passed to SPR `transact`, which computes and records its nullifier `Poseidon(utxo_hash, blinding, 0)` on-chain; `vault_universal` additionally enforces `a_spent != b_spent` when two real inputs are spent in one transaction so a single UTXO cannot be counted twice in slots A and B. | `programs/vault/program/src/circuits/universal.rs`, `programs/vault/program/src/instructions/shared.rs` (SPR CPI) |
+| **A note cannot be spent twice** | Every spent input UTXO goes to SPR `transact`, which computes and records its nullifier `Poseidon(utxo_hash, blinding, 0)` on-chain; `vault_universal` additionally enforces `a_spent != b_spent` when two real inputs are spent in one transaction so a single UTXO cannot be counted twice in slots A and B. | `programs/vault/program/src/circuits/universal.rs`, `programs/vault/program/src/instructions/shared.rs` (SPR CPI) |
 | **A claim always reveals the claimant's key share to the counterparty** | On every lock spend (`path ∈ {1, 2, 3}`), `vault_universal` constrains `mul_base(share) == expected_share` (`S_c` on `CLAIM`/`LATE CLAIM`, `S_r` on `REFUND`), `compress(mul_base(nonce)) == (reveal_r_lo, reveal_r_hi)`, and `share + Poseidon((nonce · P).x, (nonce · P).y) == reveal_c`, while `process_transfer_ix` hashes `TransferArgs.reveal` into the Groth16 `public_hash`. Combined with `acceptShare` DLEQ verification, the counterparty recovers the scalar completing $J = U + M$. | `programs/vault/program/src/circuits/universal.rs`, `programs/vault/program/src/circuits/babyjub.rs`, `programs/vault/program/src/instructions/transfer.rs`, `packages/settlement-crypto/src/{dleq,reveal,ed25519}.ts` |
 | **A refund is impossible before its deadline and a late claim is impossible before its own** | `process_transfer_ix` rejects any instruction where `slot_bound > Clock::get()?.slot` (`VaultError::SlotBoundInFuture`). Inside `vault_universal`, `PATH_REFUND` requires `slot_bound >= lock.refund_slot` (64-bit comparison), and `PATH_LATE_CLAIM` requires `lock.late_claim_slot != 0` and `slot_bound >= lock.late_claim_slot`. | `programs/vault/program/src/instructions/transfer.rs`, `programs/vault/program/src/circuits/universal.rs` |
 | **A lock's terms cannot be altered after it is created** | A lock note commits to all fields via two-level Poseidon `lock_owner(lock)` stored in `VaultTerms.claim`, which is bound inside SPR's UTXO commitment `data_hash`. Spending any lock path requires opening `input_a.claim == lock_owner(lock)`. | `programs/vault/program/src/circuits/lock.rs`, `programs/vault/program/src/circuits/universal.rs`, `programs/vault/program/src/circuits/state.rs` |
@@ -101,18 +101,20 @@ wc -l apps/mm/src/*.ts apps/relay/src/*.ts
   ```bash
   solana program show E8bEh76PeW959PQTa27YkzZhhkPcgBJwegY6QW43zmz6 --url https://api.mainnet-beta.solana.com
   ```
-- **Pool shield limits (live on mainnet):** Stored in `CONFIG_PDA` (`xTmnX1SFtLCM4a64PosQM1kwbJfEMuhPjUTTUCKrt1f`, v2 56-byte layout, set at slot `476199093`): `max_shield_lamports = 25,000,000,000` (25 SOL per shield) and `max_total_lamports = 500,000,000,000` (500 SOL total). Both values can be raised or lowered in one transaction by the upgrade authority via `SET_LIMITS` (tag 5).
+- **Pool shield limits (live on mainnet):** Stored in `CONFIG_PDA` (the program address derived from the seed `config`, v2 56-byte layout, set at slot `476199093`): `max_shield_lamports = 25,000,000,000` (25 SOL per shield) and `max_total_lamports = 500,000,000,000` (500 SOL total). Both values can be raised or lowered in one transaction by the upgrade authority via `SET_LIMITS` (tag 5).
   Confirm on mainnet:
   ```bash
+  CONFIG_PDA=$(solana find-program-derived-address E8bEh76PeW959PQTa27YkzZhhkPcgBJwegY6QW43zmz6 string:config --output json | python3 -c "import sys,json; print(json.load(sys.stdin)['address'])")
   curl -sS https://api.mainnet-beta.solana.com -H 'Content-Type: application/json' \
-    -d '{"jsonrpc":"2.0","id":1,"method":"getAccountInfo","params":["xTmnX1SFtLCM4a64PosQM1kwbJfEMuhPjUTTUCKrt1f",{"encoding":"base64","commitment":"finalized"}]}' \
+    -d '{"jsonrpc":"2.0","id":1,"method":"getAccountInfo","params":["'"$CONFIG_PDA"'",{"encoding":"base64","commitment":"finalized"}]}' \
     | python3 -c "import sys,json,base64,struct; b=base64.b64decode(json.load(sys.stdin)['result']['value']['data'][0]); print('max_shield=',struct.unpack_from('<Q',b,40)[0],'max_total=',struct.unpack_from('<Q',b,48)[0])"
   ```
-- **Treasury owner:** A 32-byte claim stored in the on-chain config account `CONFIG_PDA` (`xTmnX1SFtLCM4a64PosQM1kwbJfEMuhPjUTTUCKrt1f`, bytes `8..40`). One key, held by the team.
+- **Treasury owner:** A 32-byte claim stored in the on-chain config account `CONFIG_PDA` (bytes `8..40`). One key, held by the team.
   Confirm on mainnet:
   ```bash
+  CONFIG_PDA=$(solana find-program-derived-address E8bEh76PeW959PQTa27YkzZhhkPcgBJwegY6QW43zmz6 string:config --output json | python3 -c "import sys,json; print(json.load(sys.stdin)['address'])")
   curl -sS https://api.mainnet-beta.solana.com -H 'Content-Type: application/json' \
-    -d '{"jsonrpc":"2.0","id":1,"method":"getAccountInfo","params":["xTmnX1SFtLCM4a64PosQM1kwbJfEMuhPjUTTUCKrt1f",{"encoding":"base64","commitment":"finalized"}]}' \
+    -d '{"jsonrpc":"2.0","id":1,"method":"getAccountInfo","params":["'"$CONFIG_PDA"'",{"encoding":"base64","commitment":"finalized"}]}' \
     | python3 -c "import sys,json,base64; b=base64.b64decode(json.load(sys.stdin)['result']['value']['data'][0])[8:40]; print(b.hex())"
   ```
 - **Trusted setup:** Single-party. The team generated the proving and verifying keys (`docs/SETUP.md`). The team cannot prove that the secret randomness was destroyed. Whoever holds it could forge proofs.

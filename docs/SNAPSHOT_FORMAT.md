@@ -88,5 +88,5 @@ mirror from the chain:
 Roots commit to the output commitments and the nullifiers, but not to output
 ciphertexts or messages. Rule 3 therefore catches a changed, missing or extra
 commitment or nullifier. It does not catch a changed ciphertext or message,
-which can only make a wallet fail to recognize a payment (see
+which can only keep a wallet from recognizing a payment (see
 docs/THREAT_MODEL.md).

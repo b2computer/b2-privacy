@@ -43,7 +43,7 @@ Measured values from [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md) and [`docs/AUDIT
 
 ## What an observer sees
 
-B2 publishes what leaks as well as what is hidden; the table below covers the public-chain observer model (Model A), and [`docs/PRIVACY.md`](docs/PRIVACY.md) covers the combined infrastructure model (Model B), mainnet test results (passing in-pool test and failing public-wallet test), and quiet-day limits.
+B2 publishes what leaks as well as what is hidden; the table below covers the public-chain observer model (Model A), and [`docs/PRIVACY.md`](docs/PRIVACY.md) covers the combined infrastructure model, mainnet measurements, and how volume affects public payouts.
 
 | Flow | Sender | Recipient | Amount | Timing | What links them |
 | --- | --- | --- | --- | --- | --- |

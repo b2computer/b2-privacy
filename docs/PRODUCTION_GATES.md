@@ -28,7 +28,7 @@ list summarises the main ones.
   team, separate from the key that pays for deployments; there is no multisig
   and no timelock. Close with a multisig with a timelock, an announcement
   process for upgrades, and a point at which the program becomes immutable.
-- [ ] **Monitoring.** Alerts on the vault's total value, failed transactions,
+- [ ] **Monitoring.** Alerts on the vault's total value, rejected transactions,
   the fee relay's and market makers' balances and liveness, and unexpected
   program logs, with a runbook.
 - [ ] **Extended operation.** The program, market makers, fee relay and

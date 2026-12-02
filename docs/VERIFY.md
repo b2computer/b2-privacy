@@ -6,7 +6,7 @@ This document gives the exact steps to rebuild the B2 vault program from source 
 
 | Field | Value |
 | --- | --- |
-| Cluster | Solana `mainnet-beta` (genesis `5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d`) |
+| Cluster | Solana `mainnet-beta` (genesis hash shown by `solana genesis-hash --url https://api.mainnet-beta.solana.com`) |
 | Program ID | `E8bEh76PeW959PQTa27YkzZhhkPcgBJwegY6QW43zmz6` |
 | ProgramData account | `FMRtDzwzMd6ESNbg4eJdi1FtG1EVqJcQRPpPdjSYNC9H` |
 | Upgrade authority | One key held by the team (shown by `solana program show`) |
