@@ -15,6 +15,14 @@
 
 Sending SOL publishes sender, recipient, and amount. Pool-based privacy hides the link inside a pool, but the user's wallet still deposits into and withdraws from that pool in public. With SKAS (split-key atomic settlement), a user's public wallet never has to interact with the pool program: it pays a one-time address, and the private side settles inside the vault.
 
+<p align="center">
+  <img src="assets/architecture.svg" alt="B2 architecture: a public wallet pays a one-time address; the entry market maker locks a note in the B2 vault program, which keeps its notes in the Helius Privacy Rings pool; the fee relay submits private transactions; the feed publishes the pool's tree to the B2 wallet; the exit market maker pays public addresses" width="100%" />
+</p>
+
+## Built on Helius Privacy Rings
+
+B2 notes live in the shared Solana Privacy Rings (SPR) pool: the pool program [`ring1GaLCuJnkUMVkX2JeZLTTX17wKsV4fZmPVzXANW`](docs/SPEC.md) and its tree 0 [`777pvSGe5LaBd9nCczvE2FXEauiwtfGJ5XRpjKyniGor`](docs/ARCHITECTURE.md). The vault program holds them through one shared vault PDA and writes them with SPR `transact`, so they sit in the same tree, among the notes of every app that uses it. What this dependency means for B2, including that the pool is upgradeable by its authority, is in [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md#limits).
+
 ## SKAS in one minute
 
 An entry swap converts public SOL into a private vault note without the user's public wallet calling the vault or pool program ([`docs/SPEC.md`](docs/SPEC.md)):
@@ -63,13 +71,25 @@ B2 publishes what leaks as well as what is hidden; the table below covers the pu
 
 **Status:** Mainnet beta (adjustable on-chain shield limits via `SET_LIMITS`, currently 25 SOL per shield and 500 SOL total), single-party Groth16 proving-key setup, and B2 operates both market makers (entry market maker and exit market maker) in the launch phase.
 
-**Not yet done:**
-- Independent security audit (scope published in [`docs/AUDIT_SCOPE.md`](docs/AUDIT_SCOPE.md))
-- Multi-party Groth16 proving-key ceremony ([`docs/SETUP.md`](docs/SETUP.md), [`docs/PRODUCTION_GATES.md`](docs/PRODUCTION_GATES.md))
-- Multisig or hardware custody for the upgrade key ([`docs/AUDIT_SCOPE.md`](docs/AUDIT_SCOPE.md), [`ROADMAP.md`](ROADMAP.md))
-- Formal security proofs for the cross-group DLEQ and forced-reveal composition ([`docs/SPEC.md`](docs/SPEC.md))
-- Independent market maker operators for the entry market maker and exit market maker ([`docs/PRIVACY.md`](docs/PRIVACY.md))
-- Container-based reproducible build ([`docs/VERIFY.md`](docs/VERIFY.md))
+## Security roadmap
+
+**Done**
+
+- ✅ Open source under Apache-2.0 ([`LICENSE`](LICENSE))
+- ✅ Build reproduced and matched to the mainnet program, byte for byte, checked in CI ([`docs/VERIFY.md`](docs/VERIFY.md); [verify it yourself](#verify-the-build))
+- ✅ Deposit limits enforced on-chain, adjustable with `SET_LIMITS` ([`docs/AUDIT_SCOPE.md`](docs/AUDIT_SCOPE.md), [`state.rs`](programs/vault/program/src/state.rs), [`config.rs`](programs/vault/program/src/config.rs))
+- ✅ Audit scope published ([`docs/AUDIT_SCOPE.md`](docs/AUDIT_SCOPE.md))
+- ✅ Privacy model and blind-test protocol published ([`docs/PRIVACY.md`](docs/PRIVACY.md#6-blind-test-protocol))
+- ✅ Bug bounty for the vault program, circuits and SKAS cryptography ([`SECURITY.md`](SECURITY.md#bug-bounty))
+
+**Next**
+
+- ⏳ Multi-party Groth16 proving-key (trusted setup) ceremony; today the setup is single-party ([`docs/SETUP.md`](docs/SETUP.md), [`docs/PRODUCTION_GATES.md`](docs/PRODUCTION_GATES.md))
+- ⏳ Multisig with a timelock (or hardware custody) for the upgrade authority; today it is one key held by the team ([`docs/AUDIT_SCOPE.md`](docs/AUDIT_SCOPE.md), [`docs/PRODUCTION_GATES.md`](docs/PRODUCTION_GATES.md), [`ROADMAP.md`](ROADMAP.md))
+- ⏳ Independent security audit of the published scope ([`docs/AUDIT_SCOPE.md`](docs/AUDIT_SCOPE.md))
+- ⏳ Formal security proofs for the cross-group DLEQ and forced-reveal composition ([`docs/SPEC.md`](docs/SPEC.md))
+- ⏳ Independent market maker operators for the entry market maker and exit market maker; B2 operates both in the launch phase ([`docs/PRIVACY.md`](docs/PRIVACY.md))
+- ⏳ Container-based reproducible build; today macOS arm64 reproduces the mainnet binary ([`docs/VERIFY.md`](docs/VERIFY.md))
 
 ## Verify the build
 
@@ -87,6 +107,12 @@ Expected SHA-256 on macOS arm64 (130,056 bytes):
 ffe568796a855c0cf03976fd4c097540ee0117bfb36ace1e2bcacdd18c790bc3
 ```
 
+**Verify it yourself:** [`scripts/verify-mainnet.sh`](scripts/verify-mainnet.sh) rebuilds the program, dumps the deployed one from mainnet with the Solana CLI, and prints both SHA-256 hashes and `MATCH` or `DIFFERENT`:
+
+```bash
+bash scripts/verify-mainnet.sh
+```
+
 ## Quick start
 
 Requires Node.js >= 24, `pnpm` 10.30, Rust (`rustup`), and Solana CLI (`cargo-build-sbf`). No `.env` file is required.
@@ -96,6 +122,8 @@ pnpm install --frozen-lockfile
 bash scripts/build-vault.sh
 pnpm test:quick
 ```
+
+To pay a `b2:` address from a private balance with the SDK, see [`examples/pay-b2-address.ts`](examples/pay-b2-address.ts).
 
 ## Repository map
 
@@ -109,12 +137,13 @@ pnpm test:quick
 - `apps/feed/` — Scheduled Cloudflare Worker publishing sha256-pinned SPR tree-0 delta chunks to R2.
 - `apps/desktop/` — Shared wallet renderer markup, stylesheets, bridge types, and SIL OFL-1.1 fonts imported by `apps/web/`, alongside the Electron desktop shell (see [`apps/desktop/README.md`](apps/desktop/README.md)).
 - `web/` — Minimal Vite browser harness used by `pnpm test:quick` (`scripts/build-web.sh`) to compile `vault-prover-wasm` and verify browser shims for `b2-core` (see [`web/README.md`](web/README.md)).
+- `examples/` — Short SDK examples ([`pay-b2-address.ts`](examples/pay-b2-address.ts)).
 - `scripts/` and `tests/` — Build scripts, anonymity/rename/patch checks, unit tests, vault Rust tests, and localnet/mainnet-fake test suites.
 - `docs/` — [`SPEC.md`](docs/SPEC.md), [`ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`CIRCUITS.md`](docs/CIRCUITS.md), [`PRIVACY.md`](docs/PRIVACY.md), [`BENCHMARKS.md`](docs/BENCHMARKS.md), [`VERIFY.md`](docs/VERIFY.md), [`AUDIT_SCOPE.md`](docs/AUDIT_SCOPE.md), [`THREAT_MODEL.md`](docs/THREAT_MODEL.md), [`PRODUCTION_GATES.md`](docs/PRODUCTION_GATES.md), [`SETUP.md`](docs/SETUP.md), [`SNAPSHOT_FORMAT.md`](docs/SNAPSHOT_FORMAT.md), and [`notes/`](docs/notes/). Also [`CONTRIBUTING.md`](CONTRIBUTING.md), [`ROADMAP.md`](ROADMAP.md), and [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Security
 
-Do not report security vulnerabilities in public issues or pull requests. Follow [`SECURITY.md`](SECURITY.md) to submit reports through GitHub Private Vulnerability Reporting.
+Do not report security vulnerabilities in public issues or pull requests. Follow [`SECURITY.md`](SECURITY.md) to submit reports through GitHub Private Vulnerability Reporting; valid reports on the vault program, the circuits and the SKAS cryptography are paid in SOL ([bug bounty](SECURITY.md#bug-bounty)).
 
 ## Licence
 

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" role="img" aria-label="B2 architecture: a public wallet pays a one-time address; the entry market maker locks a note in the B2 vault program, which keeps notes in the Helius Privacy Rings pool; the fee relay submits private transactions; the feed publishes the pool's tree to the B2 wallet; the exit market maker pays public addresses">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff3700"/></marker>
+    <style>
+      text { font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+      .box { fill: #111114; stroke: #2c2c33; stroke-width: 1.5; }
+      .key { fill: #1a0d08; stroke: #ff3700; stroke-width: 2; }
+      .t { font-size: 19px; font-weight: 600; fill: #ffffff; }
+      .s { font-size: 13.5px; fill: #a3a3ad; }
+      .l { font-size: 12.5px; fill: #ff8a66; }
+      .n { font-size: 12px; font-weight: 700; fill: #060607; }
+      .w { fill: none; stroke: #ff3700; stroke-width: 2; marker-end: url(#a); }
+      .h { font-size: 13px; fill: #6c6c76; letter-spacing: 1.5px; }
+    </style>
+  </defs>
+  <rect width="1280" height="640" fill="#060607"/>
+  <text x="40" y="52" font-size="26" fill="#ffffff">How B2 settles</text>
+  <text x="40" y="76" class="s">From any public wallet into the shared private pool and back out. No addresses are shown.</text>
+  <path class="w" d="M165 184V236"/>
+  <path class="w" d="M640 184V236"/>
+  <path class="w" d="M290 262H400V142H511"/>
+  <path class="w" d="M765 300H986"/>
+  <path class="w" d="M765 262H870V142H986"/>
+  <path class="w" d="M1115 324V516"/>
+  <path class="w" d="M990 562H294"/>
+  <path class="w" d="M165 520V468"/>
+  <path class="w" d="M290 422H640V328"/>
+  <text x="176" y="215" class="l">pays SOL</text>
+  <text x="651" y="215" class="l">locks a note for the user</text>
+  <text x="410" y="200" class="l">J swept after</text>
+  <text x="410" y="216" class="l">the reveal</text>
+  <text x="790" y="322" class="l">CPI transact</text>
+  <text x="878" y="200" class="l">exit lock and claim</text>
+  <text x="1126" y="430" class="l">tree 0 history</text>
+  <text x="470" y="552" class="l">sha256-pinned delta chunks</text>
+  <text x="176" y="500" class="l">private payment + proof</text>
+  <text x="651" y="380" class="l">signs as fee payer</text>
+  <rect class="box" x="40" y="100" width="250" height="84" rx="12"/>
+  <text x="58" y="134" class="t">Public wallet</text>
+  <text x="58" y="160" class="s">any Solana wallet</text>
+
+  <rect class="box" x="40" y="240" width="250" height="84" rx="12"/>
+  <text x="58" y="274" class="t">One-time address J</text>
+  <text x="58" y="300" class="s">J = U + M: neither side spends alone</text>
+
+  <rect class="box" x="40" y="380" width="250" height="84" rx="12"/>
+  <text x="58" y="414" class="t">Fee relay</text>
+  <text x="58" y="440" class="s">stateless; pays the network fee</text>
+
+  <rect class="box" x="40" y="520" width="250" height="84" rx="12"/>
+  <text x="58" y="554" class="t">B2 wallet</text>
+  <text x="58" y="580" class="s">keys, proofs and sync on device</text>
+  <rect class="box" x="515" y="100" width="250" height="84" rx="12"/>
+  <text x="533" y="134" class="t">Entry market maker</text>
+  <text x="533" y="160" class="s">SKAS: public SOL in, private note</text>
+
+  <rect class="key" x="515" y="240" width="250" height="84" rx="12"/>
+  <text x="533" y="274" class="t">B2 vault program</text>
+  <text x="533" y="300" class="s">verifies Groth16, enforces limits</text>
+  <rect class="box" x="990" y="100" width="250" height="84" rx="12"/>
+  <text x="1008" y="134" class="t">Exit market maker</text>
+  <text x="1008" y="160" class="s">pays public addresses from J'</text>
+
+  <rect class="key" x="990" y="240" width="250" height="84" rx="12"/>
+  <text x="1008" y="274" class="t">Privacy Rings pool</text>
+  <text x="1008" y="300" class="s">Helius SPR tree 0, shared by apps</text>
+
+  <rect class="box" x="990" y="520" width="250" height="84" rx="12"/>
+  <text x="1008" y="554" class="t">Feed</text>
+  <text x="1008" y="580" class="s">publishes tree-0 deltas</text>
+</svg>

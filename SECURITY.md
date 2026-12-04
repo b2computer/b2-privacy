@@ -22,6 +22,22 @@ In scope for security reports:
 - **Core SDK and web wallet** (`packages/core/`, `apps/web/`): key derivation, keystore encryption, snapshot/pin verification, local note scanning, and RPC egress isolation.
 - **Market maker, fee relay, and delta feed** (`apps/mm/`, `apps/relay/`, `apps/feed/`): double-spend or double-pay defects, session sealing, circuit breaker bypass, relay transaction validation, or chunk integrity verification.
 
+## Bug bounty
+
+Valid reports on these components are paid in SOL once the fix ships:
+
+- **On-chain vault program** (`programs/vault/program/`)
+- **Groth16 circuits** (`programs/vault/program/src/circuits/`)
+- **SKAS cryptography** (`packages/settlement-crypto/`)
+
+| Severity | Examples | Reward |
+| --- | --- | --- |
+| Critical | Theft or permanent loss of user funds; forged proofs; a break of SKAS atomicity | up to 5 SOL |
+| High | Funds frozen; linking a sender to a recipient from on-chain data alone | up to 1 SOL |
+| Medium | Weaker guarantees under conditions outside the documented limitations | up to 0.25 SOL |
+
+Only reports submitted through GitHub Private Vulnerability Reporting qualify. The reward is set by severity and impact after the fix ships, and paid to a Solana address the reporter provides. Known limitations listed under "Out of scope" below do not qualify.
+
 ## Out of scope
 
 The following are already documented known limitations rather than undisclosed vulnerabilities:
