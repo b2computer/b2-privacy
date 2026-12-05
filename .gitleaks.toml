@@ -2,10 +2,13 @@
 useDefault = true
 
 [[allowlists]]
-description = "Generated Groth16 verifying key struct declarations (public curve points)"
-paths = ['''^programs/vault/.+/src/verifier/.+\.vk\.rs$''']
-regexes = ['''pub const VERIFYINGKEY: Groth16Verifyingkey''']
+description = "Generated Groth16 verifying key declarations (programs/vault/**/verifier/*.vk.rs): the type name Groth16Verifyingkey, which the generic rule takes for a value. Exact value only; no path, because gitleaks dir mode skips whole files an allowlist path matches."
+regexes = ['''^Groth16Verifyingkey$''']
 
 [[allowlists]]
-description = "Deterministic SKAS cryptographic test vectors (public test data, never funded)"
-paths = ['''^packages/settlement-crypto/tests/vectors\.json$''']
+description = "The three synthetic SKAS test vector values (key, claimantKey, refunderKey in packages/settlement-crypto/tests/vectors.json), derived from the fixed seed 0..63 in packages/settlement-crypto/tests/vectors.ts; public test data, never funded. These exact values only; no path, because gitleaks dir mode skips whole files an allowlist path matches."
+regexes = [
+  '''^2722f02cb4dc7a499c7c0fbb77634cd787122cb5f9b012e9a968273589d6cd7f2e0df257ad2385e300914eaa0d1d4771dd97742088ef1510ea61a714662e4278$''',
+  '''^0fa30a91a0b7ac46cf87f2a574131245145fdfb7d02ac5e08c2e18861678d4d3161748f6d0123414d43c0c8121c1d11ae8e20a26f046d69e1a07fd97d1da0b21$''',
+  '''^2feb2f81489ecfc04671f70b77a26f2b4137e9af211062e14b3ddbda8031206f0f2b51d582aeb1ea00aa5ff62a40bad707a12aa6a21c1f4b6a4f3b57121e3da8$''',
+]
