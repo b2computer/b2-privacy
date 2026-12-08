@@ -11,13 +11,13 @@
   },
   "dependencies": {
     "@noble/hashes": "2.4.0",
-    "@solana/kit": "8.3.0",
+    "@solana/kit": "8.6.0",
     "b2-core": "workspace:*",
-    "cborg": "6.2.1"
+    "cborg": "7.0.0"
   },
   "devDependencies": {
-    "@electron/packager": "20.3.0",
+    "@electron/packager": "20.3.1",
     "@fontsource/inter": "5.3.0",
-    "electron": "45.5.0"
+    "electron": "45.6.1"
   }
 }

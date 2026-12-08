@@ -10,11 +10,11 @@
     "deploy": "wrangler deploy"
   },
   "dependencies": {
-    "@solana/kit": "8.3.0"
+    "@solana/kit": "8.6.0"
   },
   "devDependencies": {
     "b2-core": "workspace:*",
-    "vitest": "^5.0.0",
-    "wrangler": "4.168.0"
+    "vitest": "^5.1.2",
+    "wrangler": "4.171.0"
   }
 }
