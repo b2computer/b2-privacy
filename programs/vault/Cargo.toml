@@ -11,8 +11,8 @@ tools-version = "v1.54"
 
 # Published crates in place of the zolana monorepo's path dependencies.
 [workspace.dependencies]
-xark = "=0.3.1"
-xark-groth16 = "=0.3.1"
+xark = "=0.4.0"
+xark-groth16 = "=0.4.0"
 spr-account-checks = { version = "=0.10.0", default-features = false }
 spr-client = { version = "=0.10.0" }
 spr-hasher = { version = "=0.8.0", default-features = false }
@@ -26,18 +26,18 @@ light-program-profiler = "=0.1.1"
 
 anyhow = "1.0"
 borsh = { version = "1.5", default-features = false, features = ["derive"] }
-pinocchio = "0.11"
+pinocchio = "0.12"
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 thiserror = { version = "2.0", default-features = false }
 wincode = { version = "0.6", default-features = false, features = ["derive", "alloc"] }
 solana-address = { version = "2.7", features = ["atomic", "borsh", "bytemuck", "copy", "decode", "wincode"] }
-solana-instruction = "3.4"
-solana-keypair = "3.1.2"
+solana-instruction = "4.0"
+solana-keypair = "4.0.1"
 solana-program-error = "3.0"
 solana-pubkey = { version = "4.2", features = ["curve25519"] }
 solana-signature = "3.4"
-solana-signer = "3.0"
+solana-signer = "4.0"
 # Platform-tools Cargo cannot build the edition2024 crates newer time-core pulls in.
 time = ">=0.3, <0.3.46"
 
