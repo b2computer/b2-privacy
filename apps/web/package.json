@@ -9,14 +9,14 @@
   },
   "dependencies": {
     "@heliuslabs/spr-web-prover": "0.7.0-alpha",
-    "@noble/hashes": "2.4.0",
-    "@scure/bip39": "2.4.0",
-    "@solana/kit": "8.3.0",
+    "@noble/hashes": "2.5.1",
+    "@scure/bip39": "2.5.0",
+    "@solana/kit": "8.7.0",
     "b2-core": "workspace:*",
     "b2-settlement-client": "workspace:*",
     "b2-settlement-crypto": "workspace:*",
     "buffer": "6.0.3",
-    "cborg": "6.2.1",
+    "cborg": "7.0.1",
     "hash-wasm": "4.13.0"
   }
 }

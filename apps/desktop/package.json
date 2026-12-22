@@ -10,14 +10,14 @@
     "package": "node scripts/build.ts && node scripts/package.ts"
   },
   "dependencies": {
-    "@noble/hashes": "2.4.0",
-    "@solana/kit": "8.3.0",
+    "@noble/hashes": "2.5.1",
+    "@solana/kit": "8.7.0",
     "b2-core": "workspace:*",
-    "cborg": "6.2.1"
+    "cborg": "7.0.1"
   },
   "devDependencies": {
-    "@electron/packager": "20.3.0",
-    "@fontsource/inter": "5.3.0",
-    "electron": "45.5.0"
+    "@electron/packager": "20.3.1",
+    "@fontsource/inter": "5.3.2",
+    "electron": "45.8.2"
   }
 }
